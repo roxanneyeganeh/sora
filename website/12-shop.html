@@ -1,0 +1,160 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SORA · Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500&family=Inter+Tight:wght@200;400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.vp{position:fixed;right:10px;bottom:10px;z-index:999;font:12px/1 -apple-system,Helvetica,Arial,sans-serif;background:rgba(0,0,0,.78);color:#fff;border-radius:4px;padding:6px 8px;display:flex;gap:8px;align-items:center}
+.vp a{opacity:.6;padding:2px 3px}.vp a.on{opacity:1;text-decoration:underline}
+
+body{background:#F5F5F3;color:#222;font:400 13px/1.5 "Work Sans",Helvetica,Arial,sans-serif}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 24px;background:#F5F5F3;position:sticky;top:0;z-index:5}
+header svg{width:24px;color:#222}
+header .l{display:flex;gap:20px}header .r{text-align:right}
+.bar{display:flex;justify-content:space-between;padding:30px 24px 16px}
+.bar h1{font-weight:500;font-size:13px}
+.bar .tg button{margin-left:18px;color:#999}.bar .tg button.on{color:#222}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.grid a{background:#ECECEA}
+.grid .im{aspect-ratio:2/3;overflow:hidden}
+.grid img{width:100%;height:100%;object-fit:cover;object-position:50% 46%;transform:scale(1.15)}
+.grid .c{padding:10px 12px 18px;background:#F5F5F3}
+.grid .c span{color:#777}
+.pd{display:grid;grid-template-columns:1fr 1fr 380px}
+.pd .im{aspect-ratio:2/3;background:#ECECEA;overflow:hidden}
+.pd .im img{width:100%;height:100%;object-fit:cover;object-position:50% 46%;transform:scale(1.12)}
+.pd .im.z img{transform:scale(2);object-position:50% 34%}
+.pd .info{grid-row:1/3;grid-column:3;position:sticky;top:84px;align-self:start;padding:30px 28px}
+.pd h1{font-weight:500;font-size:16px}
+.pd .pr{margin:4px 0 22px}
+.pd .lab{margin:20px 0 8px;color:#777}
+.pd .gs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.pd .gs button{aspect-ratio:2/3;background:#ECECEA;overflow:hidden;outline:1.5px solid transparent;outline-offset:-1.5px}
+.pd .gs button.on{outline-color:#222}
+.pd .gs img{width:100%;height:100%;object-fit:cover;object-position:50% 46%;transform:scale(1.4)}
+.pd .ss{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.pd .ss button{padding:12px;background:#ECECEA;text-align:left}
+.pd .ss button.on{background:#222;color:#fff}
+.pd .add{width:100%;margin-top:18px;background:#222;color:#fff;padding:15px;font-weight:500}
+.pd .tx{margin-top:24px;color:#555}
+.pd .tx p{margin-bottom:10px}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.pd{grid-template-columns:1fr}.pd .info{grid-column:1;grid-row:auto;position:static}}
+.pv{display:grid;grid-template-columns:1fr 400px}
+.pv .frames{display:block}
+.pv .fr{height:calc(100vh - 84px);overflow:hidden;background:#EEE9E4;position:relative;display:flex;justify-content:center}
+.pv .fr img,.pv .fr video{height:100%;width:auto;max-width:none;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.pv .fr.z1 img{transform:scale(2.3);transform-origin:50% 62%}
+.pv .fr.z2 img{transform:scale(2.6);transform-origin:50% 33%}
+.pv .fr.cut{display:grid;place-items:center;background:linear-gradient(180deg,#F3F1EC 0%,#EFECE6 55%,#E7E2DA 70%,#E4DFD7 100%)}
+.pv .fr.cut img{width:auto;height:62%;object-fit:contain}
+.pv .info{position:sticky;top:84px;align-self:start;height:calc(100vh - 84px);overflow:auto;padding:36px 30px}
+.pv h1{font-weight:500;font-size:18px}
+.pv .pr{margin:4px 0 18px;font-size:15px}
+.pv .ds{color:#444;font-size:14px;line-height:1.6}
+.pv .lab{margin:24px 0 8px;color:#777}
+.pv .gs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.pv .gs button{min-width:0;overflow:hidden;aspect-ratio:2/3;background:#ECEAE5;outline:1.5px solid transparent;outline-offset:-1.5px;display:grid;place-items:center}
+.pv .gs button.on{outline-color:#222}
+.pv .gs img{height:72%;width:auto;max-width:90%;object-fit:contain}
+.pv .sz2{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.pv .sz2 button{text-align:left;padding:12px 14px;background:#ECEAE5;outline:1.5px solid transparent;outline-offset:-1.5px;display:grid;gap:3px}
+.pv .sz2 button.on{outline-color:#222;background:#F5F5F3}
+.pv .sz2 b{font-weight:500;font-size:14px}.pv .sz2 span{color:#777;font-size:12px}
+.pv .add{width:100%;margin-top:20px;background:#222;color:#fff;padding:15px;font-weight:500}
+.pv .tbl{margin-top:24px;font-size:13px}
+.pv .tbl div{display:flex;justify-content:space-between;padding:7px 10px}
+.pv .tbl div:nth-child(odd){background:#ECEAE5}
+.pv .tbl span:first-child{color:#777}
+.pv .tx{margin-top:22px;color:#555;font-size:13px}.pv .tx p{margin-bottom:10px}
+@media(max-width:900px){.pv{grid-template-columns:1fr}.pv .info{position:static;height:auto}.pv .fr{height:80vh}}
+
+.also{padding:clamp(80px,12vh,140px) 0 0}
+.also h2{font-weight:400;font-size:clamp(24px,2.2vw,34px);letter-spacing:-.01em;padding:0 clamp(16px,3.2vw,48px) clamp(10px,2vh,24px)}
+.sfoot{background:#0D0B09;color:#EDE9E1;font-family:"Inter Tight",ui-sans-serif,system-ui,sans-serif;padding:clamp(56px,7vw,110px) clamp(16px,3.2vw,48px) 28px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3.2vw,48px);align-items:center}
+.sfoot h2{font-size:clamp(30px,3.6vw,56px);font-weight:200;letter-spacing:-.02em;line-height:1.05;margin:0 0 28px}
+.sfoot .bigmark{width:min(100%,62vh);justify-self:end;color:#EDE9E1;overflow:visible}
+.sfoot .sub{display:flex;border-bottom:1px solid currentColor;max-width:520px}
+.sfoot .sub input{flex:1;background:transparent;border:0;color:inherit;font:inherit;font-size:18px;padding:14px 0;outline:0}
+.sfoot .sub input::placeholder{color:inherit;opacity:.5}
+.sfoot .sub button,.sfoot .legal{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:inherit;background:none;border:0;cursor:pointer}
+.sfoot .msg{min-height:1.2em;margin-top:10px;font-size:14px;opacity:.75}
+.sfoot .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#8A8278;margin-top:clamp(40px,6vw,80px)}
+.sfoot .legal a{color:inherit}
+@media (max-width:820px){.sfoot{grid-template-columns:1fr}.sfoot .bigmark{justify-self:start;width:70vw}}
+@media (max-width:900px){
+ .pv .frames{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+ .pv .frames::-webkit-scrollbar{display:none}
+ .pv .fr{flex:0 0 88%;height:auto!important;aspect-ratio:4/5;scroll-snap-align:start}
+ .pv .fr:last-child{scroll-snap-align:end}
+ .pv .fr img,.pv .fr video{width:100%;height:100%;object-fit:cover;-webkit-mask-image:none;mask-image:none}
+ .also .rowg{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .also .rowg::-webkit-scrollbar{display:none}
+ .also .rowg a{flex:0 0 72%;scroll-snap-align:start;height:62vh}
+}
+
+body,header{background:#F3F1EC!important}
+
+.ground{background:linear-gradient(180deg,#F3F1EC 0%,#EFECE6 52%,#E8E4DD 66%,#E4DFD7 100%)}
+.ground .rowg{display:grid;grid-template-columns:repeat(var(--n),1fr)}
+.ground a{position:relative;display:block;height:min(62vh,620px)}
+.ground .v{position:absolute;left:50%;transform:translateX(-50%);width:auto;transition:opacity .45s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.ground .v{max-width:none}.ground .v.h{transform:translateX(-37.4%)!important}.ground .v.w{transform:translateX(-36.8%)!important}.ground .v.h{height:61.3%;bottom:9.1%}.ground .v.w{height:86.2%;bottom:7.1%;opacity:0}
+.ground a{overflow:visible}.ground .c{z-index:2}
+.ground.watch .v.h{opacity:0}.ground.watch .v.w{opacity:1}
+.ground .sh{position:absolute;left:50%;bottom:calc(24% - 14px);width:46%;height:30px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(70,55,40,.28),rgba(70,55,40,0));filter:blur(2px)}
+.ground .pair{position:absolute;left:50%;bottom:24%;transform:translateX(-50%);display:flex;align-items:flex-end;gap:3%;height:52%;width:100%;justify-content:center}
+.ground .pair .v{position:static;transform:none;opacity:1}
+.ground .pair .ph{height:66.6%}.ground .pair .pw{height:100%}
+.ground .sh.wide{width:56%}
+.ground .c{position:absolute;left:0;right:0;bottom:7%;text-align:center;background:none;padding:0}
+.ground .c span{color:#777}
+
+/* shop caption: "Brume, 80 hours  £98" — size in grey, price in black */
+.ground .c b{font-weight:inherit}
+.ground .c span{color:inherit}
+.ground .c .pr{display:block;color:#777}
+.ground .c{font-size:13px}
+.ground .c .cn{display:none}
+.ground .c .pr{display:inline;color:#17130F;margin-left:14px}
+.ground .c .sz{color:#777}
+
+.snav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(16px,3.2vw,48px);mix-blend-mode:difference;color:#EDE9E1}
+.snav svg{width:24px;display:block;color:#EDE9E1}
+.snav ul{list-style:none;display:flex;gap:28px;margin:0;padding:0}
+.snav a{position:relative;color:#EDE9E1;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.snav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.snav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+body{padding-top:84px}
+
+img[src^="k-"],img[src*="${cut"]{object-fit:contain!important;transform:none!important;object-position:50% 50%!important;box-sizing:border-box;padding:10% 8%}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sora" viewBox="-4 -4 232 278" overflow="visible"><path d="M77 20 C70 8 57 5 43 5 C24 5 9 15 9 32 C9 49 24 55 43 59 C64 63 77 71 77 89 C77 106 62 115 42 115 C26 115 12 108 6 94" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="162" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="10"/><g transform="translate(0,150)"><rect x="0" y="0" width="10" height="120" fill="currentColor"/><path d="M5 5 H42 A27.5 27.5 0 0 1 42 60 H5" fill="none" stroke="currentColor" stroke-width="10"/><polygon points="30,60 42,60 79,120 67,120" fill="currentColor"/><g transform="translate(-254,0)"><polygon points="366,120 411,0 421,0 466,120 455,120 416,13 377,120" fill="currentColor"/><rect x="380" y="76" width="72" height="10" fill="currentColor"/></g></g></symbol></svg>
+<nav class="snav"><a href="index.html" aria-label="SORA home"><svg viewBox="-4 -4 232 278"><use href="#sora"/></svg></a><ul><li><a href="12-shop.html">Shop</a></li><li><a href="index.html#bag">Bag (<span data-count>0</span>)</a></li></ul></nav>
+<div class="bar"><h1>Candles</h1><div class="tg" id="tg"></div></div><section class="ground" id="ground"></section><nav class="vp" aria-label="Preview versions"><a href="12-shop.html" class="on">12</a><span style="opacity:.4">|</span><a href="12-product.html#moss-hour" class="on">Product</a><span style="opacity:.4">|</span><a href="index.html">Home</a></nav>
+<script>(function(){const G=[["Sand", "Pale clay and cream, with a toasted rim where the glaze thins."], ["Lichen", "Soft sage that breaks to grey-green over every ridge."], ["Terracotta", "Rust and blush, pooling darker at the foot."], ["Umber", "Caramel bands over deep brown, glossy as wet earth."], ["Moss", "Rust, ochre and forest green, the glaze of the film."], ["Peat", "Near-black with a smoky, slate-blue sheen."]],COL={"Sand": "#E6DAC3", "Lichen": "#B7BF9F", "Terracotta": "#E2AD92", "Umber": "#B98552", "Moss": "#3E5F3A", "Peat": "#38434C"},DOT={"Sand": "#C9B08A", "Lichen": "#7E8B68", "Terracotta": "#B5603A", "Umber": "#6B4128", "Moss": "#2E4A52", "Peat": "#2A231E"},DARK=["Umber", "Moss", "Peat"];
+const PRICE={Hour:68,Watch:98};
+const L={Hour:'40 hours',Watch:'80 hours'};
+const FORM={Hour:{h:'84–93 mm',d:'80 mm',w:'c. 180 g',line:'The everyday size. A low, rounded vessel that sits in the palm.'},Watch:{h:'151–168 mm',d:'80 mm',w:'c. 370 g',line:'The tall size, for long evenings. Twice the wax, twice the burn.'}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const DN={Sand:'Aurore',Lichen:'Brume',Terracotta:'Crépuscule',Umber:'Braise',Moss:'Sous-Bois',Peat:'Minuit'};
+const ID=Object.fromEntries(Object.entries(DN).map(([k,v])=>[v,k.toLowerCase()]));
+const N=G.map(g=>DN[g[0]]),low=s=>ID[s]||s.toLowerCase();
+const img=(g,f)=>`p-${low(g)}-${low(f)}.jpg`,cut=(g,f)=>`k-${low(g)}-${low(f)}.webp`,thumb=g=>`t-${low(g)}.webp`;
+const money=v=>'£'+v;
+const parse=()=>{const h=low((location.hash||'').slice(1)).split('-');let i=N.findIndex(n=>low(n)===h[0]);return [i<0?0:i,h[1]==='watch'?'Watch':'Hour']};
+let bag=[];try{bag=JSON.parse(localStorage.getItem('sora-bag')||'[]')}catch(e){}
+const bagCount=()=>bag.reduce((a,i)=>a+i.q,0);
+const showCount=()=>$$('[data-count]').forEach(e=>e.textContent=bagCount());
+function add(g,f,q){const id=low(g)+'-'+low(f);const it=bag.find(i=>i.id===id);it?it.q+=q:bag.push({id,q});try{localStorage.setItem('sora-bag',JSON.stringify(bag))}catch(e){}showCount()}
+showCount();
+
+const SIZEDESC={Hour:'The everyday size. A low, rounded vessel that sits in the palm, holding about 180 g of hand-poured wax, about 40 hours of burn.',
+ Watch:'The tall size, for long evenings. Twice the wax, about 370 g, and about 80 hours of burn, in a vessel that keeps its place on the shelf long after the last light.'};
+const pdesc=(n,f)=>G[N.indexOf(n)][1]+' '+SIZEDESC[f];
+
+let mode='Both';$('#tg').innerHTML=[['Both','All'],['Hour','40 hours'],['Watch','80 hours']].map(([s,l])=>`<button data-s="${s}">${l}</button>`).join('');
+function cell(n,f){return `<a href="12-product.html#${low(n)}-${low(f)}"><img class="v ${f==='Hour'?'h':'w'}" style="opacity:1" src="g-${low(n)}-${low(f)}.webp" alt="The ${n} ${L[f]} candle"><p class="c"><b class="gn">${n}</b><span class="cn"> candle</span><span class="sep">, </span><span class="sz">${L[f]}</span><span class="pr">${money(PRICE[f])}</span></p></a>`}
+function r(){const g=$('#ground');g.className='ground';
+ const items=N.flatMap(n=>['Hour','Watch'].filter(f=>mode==='Both'||mode===f).map(f=>cell(n,f)));
+ const rows=[];for(let k=0;k<items.length;k+=3)rows.push(`<div class="rowg" style="--n:3">${items.slice(k,k+3).join('')}</div>`);g.innerHTML=rows.join('');
+ $$('#tg button').forEach(b=>b.classList.toggle('on',b.dataset.s===mode))}
+$$('#tg button').forEach(b=>b.onclick=()=>{mode=b.dataset.s;r()});r();
+})();</script></body></html>

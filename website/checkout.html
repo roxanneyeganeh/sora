@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SORA · Checkout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500&family=Inter+Tight:wght@200;400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.vp{position:fixed;right:10px;bottom:10px;z-index:999;font:12px/1 -apple-system,Helvetica,Arial,sans-serif;background:rgba(0,0,0,.78);color:#fff;border-radius:4px;padding:6px 8px;display:flex;gap:8px;align-items:center}
+.vp a{opacity:.6;padding:2px 3px}.vp a.on{opacity:1;text-decoration:underline}
+
+.snav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(16px,3.2vw,48px);mix-blend-mode:difference;color:#EDE9E1}
+.snav svg{width:24px;display:block;color:#EDE9E1}
+.snav ul{list-style:none;display:flex;gap:28px;margin:0;padding:0}
+.snav a{position:relative;color:#EDE9E1;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.snav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.snav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+body{padding-top:84px}
+
+body{background:#F3F1EC;color:#17130F;font-family:"Work Sans",ui-sans-serif,system-ui,sans-serif;padding-top:84px}
+.co{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:clamp(30px,5vw,90px);max-width:1180px;margin:0 auto;padding:clamp(30px,6vh,60px) clamp(16px,3.2vw,48px) 100px}
+.co h1{font-weight:400;font-size:clamp(28px,2.6vw,38px);letter-spacing:-.01em;margin-bottom:28px}
+.co h2{font-weight:500;font-size:15px;margin:34px 0 12px}
+.xp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.xp button{height:48px;border-radius:6px;font-weight:500;font-size:16px;display:flex;align-items:center;justify-content:center;gap:6px}
+.xp .ap{background:#000;color:#fff}
+.xp .pp{gap:0;background:#FFC439;color:#003087;font-style:italic;font-weight:700;letter-spacing:-.01em}
+.xp .pp i{color:#009CDE;font-style:inherit}
+.or{text-align:center;color:#8A8074;font-size:13px;margin:22px 0 4px}
+.f{display:grid;gap:8px}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.f input,.f select{width:100%;height:48px;padding:0 14px;background:#fff;border:1px solid #D9D3CA;border-radius:4px;font:inherit;font-size:15px;color:inherit}
+.f input:focus,.f select:focus{outline:2px solid #17130F;outline-offset:-1px}
+.f input[readonly]{background:#F7F5F1;color:#8A8074}
+.pay{width:100%;height:54px;margin-top:22px;background:#17130F;color:#fff;font-weight:500;font-size:15px;border-radius:4px}
+.msg{margin-top:12px;font-size:13px;color:#5C5349;min-height:1.2em}
+.sum{position:sticky;top:110px;align-self:start;background:#ECE8E1;padding:26px 24px;border-radius:4px}
+.sum h2{margin-top:0}
+.sum ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.sum li{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center}
+.sum li .im{width:64px;height:80px;background:#F3F1EC;border-radius:3px;display:grid;place-items:center;position:relative}
+.sum li .im img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain!important;padding:6px!important;max-width:none}
+.sum li .q{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;border-radius:10px;background:#5C5349;color:#fff;font-size:11px;display:grid;place-items:center;padding:0 5px}
+.sum li b{font-weight:400;display:block}.sum li span{color:#777;font-size:13px}
+.tot{margin-top:22px;display:grid;gap:8px;font-size:14px}
+.tot div{display:flex;justify-content:space-between}.tot .mut{color:#777}
+.tot .big{font-size:17px;margin-top:6px}
+.empty{color:#5C5349;line-height:1.6}.empty a{text-decoration:underline}
+@media (max-width:900px){.co{grid-template-columns:1fr}.sum{position:static;order:-1}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sora" viewBox="-4 -4 232 278" overflow="visible"><path d="M77 20 C70 8 57 5 43 5 C24 5 9 15 9 32 C9 49 24 55 43 59 C64 63 77 71 77 89 C77 106 62 115 42 115 C26 115 12 108 6 94" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="162" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="10"/><g transform="translate(0,150)"><rect x="0" y="0" width="10" height="120" fill="currentColor"/><path d="M5 5 H42 A27.5 27.5 0 0 1 42 60 H5" fill="none" stroke="currentColor" stroke-width="10"/><polygon points="30,60 42,60 79,120 67,120" fill="currentColor"/><g transform="translate(-254,0)"><polygon points="366,120 411,0 421,0 466,120 455,120 416,13 377,120" fill="currentColor"/><rect x="380" y="76" width="72" height="10" fill="currentColor"/></g></g></symbol></svg>
+<nav class="snav"><a href="index.html" aria-label="SORA home"><svg viewBox="-4 -4 232 278"><use href="#sora"/></svg></a><ul><li><a href="12-shop.html">Shop</a></li><li><a href="index.html#bag">Bag (<span data-count>0</span>)</a></li></ul></nav><main class="co"><div><h1>Checkout</h1>
+<div class="xp"><button class="ap" type="button" data-x="Apple Pay"><svg width="15" height="18" viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C3.6 4.8 2 5.8 1.1 7.4c-1.9 3.2-.5 8 1.3 10.6.9 1.3 1.9 2.7 3.3 2.6 1.3-.1 1.8-.9 3.4-.9s2 .9 3.4.8c1.4 0 2.3-1.3 3.2-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>Pay</button>
+<button class="pp" type="button" data-x="PayPal">Pay<i>Pal</i></button></div>
+<p class="or">or pay by card</p>
+<form class="f" id="cof" novalidate autocomplete="off">
+<h2>Contact</h2><input type="email" placeholder="Email" aria-label="Email" autocomplete="email">
+<h2>Delivery</h2><input placeholder="Full name" aria-label="Full name"><input placeholder="Address" aria-label="Address"><input placeholder="Flat, suite, etc. (optional)" aria-label="Address line 2">
+<div class="two"><input placeholder="City" aria-label="City"><input placeholder="Postcode" aria-label="Postcode"></div>
+<select aria-label="Country"><option>United Kingdom</option></select>
+<h2>Card</h2><input readonly placeholder="Card number" aria-label="Card number"><div class="two"><input readonly placeholder="Expiry (MM / YY)" aria-label="Expiry"><input readonly placeholder="Security code" aria-label="Security code"></div><input readonly placeholder="Name on card" aria-label="Name on card">
+<button class="pay" type="submit" id="paybtn">Pay</button><p class="msg" id="comsg" role="status"></p></form></div>
+<aside class="sum"><h2>Your order</h2><div id="sum"></div></aside></main>
+<script>(function(){const G=[["Sand", "Pale clay and cream, with a toasted rim where the glaze thins."], ["Lichen", "Soft sage that breaks to grey-green over every ridge."], ["Terracotta", "Rust and blush, pooling darker at the foot."], ["Umber", "Caramel bands over deep brown, glossy as wet earth."], ["Moss", "Rust, ochre and forest green, the glaze of the film."], ["Peat", "Near-black with a smoky, slate-blue sheen."]],COL={"Sand": "#E6DAC3", "Lichen": "#B7BF9F", "Terracotta": "#E2AD92", "Umber": "#B98552", "Moss": "#3E5F3A", "Peat": "#38434C"},DOT={"Sand": "#C9B08A", "Lichen": "#7E8B68", "Terracotta": "#B5603A", "Umber": "#6B4128", "Moss": "#2E4A52", "Peat": "#2A231E"},DARK=["Umber", "Moss", "Peat"];
+const PRICE={Hour:68,Watch:98};
+const L={Hour:'40 hours',Watch:'80 hours'};
+const FORM={Hour:{h:'84–93 mm',d:'80 mm',w:'c. 180 g',line:'The everyday size. A low, rounded vessel that sits in the palm.'},Watch:{h:'151–168 mm',d:'80 mm',w:'c. 370 g',line:'The tall size, for long evenings. Twice the wax, twice the burn.'}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const DN={Sand:'Aurore',Lichen:'Brume',Terracotta:'Crépuscule',Umber:'Braise',Moss:'Sous-Bois',Peat:'Minuit'};
+const ID=Object.fromEntries(Object.entries(DN).map(([k,v])=>[v,k.toLowerCase()]));
+const N=G.map(g=>DN[g[0]]),low=s=>ID[s]||s.toLowerCase();
+const img=(g,f)=>`p-${low(g)}-${low(f)}.jpg`,cut=(g,f)=>`k-${low(g)}-${low(f)}.webp`,thumb=g=>`t-${low(g)}.webp`;
+const money=v=>'£'+v;
+const parse=()=>{const h=low((location.hash||'').slice(1)).split('-');let i=N.findIndex(n=>low(n)===h[0]);return [i<0?0:i,h[1]==='watch'?'Watch':'Hour']};
+let bag=[];try{bag=JSON.parse(localStorage.getItem('sora-bag')||'[]')}catch(e){}
+const bagCount=()=>bag.reduce((a,i)=>a+i.q,0);
+const showCount=()=>$$('[data-count]').forEach(e=>e.textContent=bagCount());
+function add(g,f,q){const id=low(g)+'-'+low(f);const it=bag.find(i=>i.id===id);it?it.q+=q:bag.push({id,q});try{localStorage.setItem('sora-bag',JSON.stringify(bag))}catch(e){}showCount()}
+showCount();
+
+const SIZEDESC={Hour:'The everyday size. A low, rounded vessel that sits in the palm, holding about 180 g of hand-poured wax, about 40 hours of burn.',
+ Watch:'The tall size, for long evenings. Twice the wax, about 370 g, and about 80 hours of burn, in a vessel that keeps its place on the shelf long after the last light.'};
+const pdesc=(n,f)=>G[N.indexOf(n)][1]+' '+SIZEDESC[f];
+
+
+const SUM=$('#sum');
+function draw(){if(!bag.length){SUM.innerHTML='<p class="empty">Your bag is empty. <a href="12-shop.html">Go to the shop</a>.</p>';$('#paybtn').textContent='Pay';return}
+ let t=0;const rows=bag.map(i=>{const [g,f]=i.id.split('-');const n=N.find(x=>low(x)===g)||g;const F=f==='watch'?'Watch':'Hour';t+=PRICE[F]*i.q;
+  return `<li><div class="im"><img src="k-${g}-${f}.webp" alt=""><span class="q">${i.q}</span></div><div><b>${n} candle</b><span>${L[F]}</span></div><div>${money(PRICE[F]*i.q)}</div></li>`}).join('');
+ SUM.innerHTML=`<ul>${rows}</ul><div class="tot"><div><span>Subtotal</span><span>${money(t)}</span></div><div class="mut"><span>Shipping</span><span>Worked out from your address</span></div><div class="big"><span>Total</span><span>${money(t)}</span></div></div>`;
+ $('#paybtn').textContent='Pay '+money(t)}
+draw();
+const say=m=>$('#comsg').textContent=m;
+$$('.xp button').forEach(b=>b.onclick=()=>say(`This is a preview. ${b.dataset.x} will open here once payments are connected. Nothing was charged.`));
+$('#cof').addEventListener('submit',e=>{e.preventDefault();say(bag.length?'This is a preview, so card payments are not connected yet. Nothing was charged.':'Add something to your bag first.')});
+
+})();</script></body></html>
