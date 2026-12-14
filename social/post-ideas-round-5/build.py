@@ -48,7 +48,7 @@ add('Drawn first, on black',INK,A(f"left:0;top:0;width:1080px;height:1350px;back
 # silhouettes
 add('Shape and glaze',CR,A(f"left:0;top:0;width:540px;height:1350px;background:{G['umber'][1]}")+sil('umber','watch',100,300,760,'#EDE9E1')+im(cut('umber','watch'),f'left:640px;top:300px;height:760px;{SH}'))
 add('Silhouette pattern',G['sand'][1],''.join(sil(O[(r*4+c)%6],'watch' if (r+c)%2 else 'hour',40+c*262,60+r*320,280 if (r+c)%2 else 230,G[O[(r*4+c)%6]][1] if (r*4+c)%6!=0 else '#EDE9E1') for r in range(4) for c in range(4)))
-add('One shape, six glazes',INK,''.join(sil(k,'watch',60+i*165,360,620) for i,k in enumerate(O)),True)
+add('One shape, six glazes',INK,''.join(sil(k,'watch',30+i*150,405,540) for i,k in enumerate(O)),True)
 # shoppable
 add('Shoppable, Crépuscule',PB,cover(ph('terracotta','watch'))+tagbox(560,760,'Crépuscule candle, 80 hours','£98')+BAG)
 add('Shoppable, two pieces',PB,cover(ph('sand','hour'),538,1350,'left:0;top:0')+cover(ph('lichen','watch'),538,1350,'left:542px;top:0')+tagbox(120,820,'Aurore, 40 hours','£68')+tagbox(640,560,'Brume, 80 hours','£98')+BAG)
