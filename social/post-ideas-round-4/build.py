@@ -103,7 +103,7 @@ add('Torn paper',INK,film(50,50)+A(f"left:0;top:0;width:1080px;height:1350px;bac
 # 30 four sizes grid? -> golden hour full with handwritten date-free note
 add('Night, cropped tight',INK,zoom(NIGHT,1600,1002,420,470,2.0),True)
 def wrap(n,bgc,inner,dark):
-    m=''
+    m=A('left:50%;bottom:48px;transform:translateX(-50%);z-index:50',logo(CR if dark else INK,52))
     return f'<section class="post" style="background:{bgc}">{inner}{m}</section>'
 css=b.CSS+"@font-face{font-family:'Pen';src:url('file:///tmp/fonts/node_modules/@fontsource/nanum-pen-script/files/nanum-pen-script-latin-400-normal.woff2')}.post{width:1080px;height:1350px;position:relative;overflow:hidden;padding:0}"
 open('posts.html','w').write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body style="margin:0">{"".join(wrap(*x) for x in p)}</body></html>')
