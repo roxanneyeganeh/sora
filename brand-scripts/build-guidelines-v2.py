@@ -64,6 +64,8 @@ th{{font:400 13px/1.4 'Work Sans';color:{STONE}}}
 .frame{{border:1.5px solid #4A433C;border-radius:10px;overflow:hidden}}
 .mframe{{border:1.5px solid #BDB5A8;border-radius:22px;overflow:hidden}}
 .mult{{mix-blend-mode:multiply}}
+.tx>p:first-child,.tx>h3:first-child,.tx>span:first-child,.tx>div:first-child,.tx>div:first-child>span:first-child,.tx>div:first-child>h3:first-child,.tx>div:first-child>.lab:first-child{{text-box:trim-start cap alphabetic}}
+.tx>table:first-child tr:first-child>*{{padding-top:0;text-box:trim-start cap alphabetic}}
 """
 
 pages = []
@@ -97,10 +99,10 @@ HX = 816           # half split x (col 7)
 def title(t, cls=''):
     return f'<div class="abs" style="left:64px;top:{TT}px"><h2>{t}</h2></div>'
 def left(html, w=LW, top=None):
-    return f'<div class="abs" style="left:64px;top:{T if top is None else top}px;width:{w}px">{html}</div>'
+    return f'<div class="abs tx" style="left:64px;top:{T if top is None else top}px;width:{w}px">{html}</div>'
 def at(x, html, w=None, top=None, extra=''):
     ww = f'width:{w}px;' if w else 'right:64px;'
-    return f'<div class="abs" style="left:{x}px;top:{T if top is None else top}px;{ww}{extra}">{html}</div>'
+    return f'<div class="abs tx" style="left:{x}px;top:{T if top is None else top}px;{ww}{extra}">{html}</div>'
 def img(src, x, w, top=None, line=True):
     return f'<img class="abs" src="{src}" style="left:{x}px;top:{T if top is None else top}px;width:{w}px;height:auto;{L if line else ""}">'
 
@@ -110,7 +112,7 @@ page(title('Contents') + at(HX, '@@TOC@@'), '', 'Contents')
 
 # ---------- 03 intro
 page(title('How to use this document')
-     + at(HX, '<p style="font-size:20px;line-height:1.55;max-width:640px">These guidelines set out how the brand looks, sounds and behaves, and why each decision was made. They cover the mark, colour, type, layout, product naming, packaging, photography, film, website and voice.</p>'
+     + at(64, '<p style="font-size:20px;line-height:1.55;max-width:640px">These guidelines set out how the brand looks, sounds and behaves, and why each decision was made. They cover the mark, colour, type, layout, product naming, packaging, photography, film, website and voice.</p>'
               '<p style="font-size:20px;line-height:1.55;max-width:640px;margin-top:20px">Where a rule has a reason, the reason is given. For anything not covered, follow the reasoning.</p>'),
      '', '00 Introduction')
 
