@@ -9,4 +9,4 @@ Work files for SORA: hand-glazed ceramics with hand-poured candles.
 - `portfolio/` – portfolio PDF and pages
 - `brand-scripts/` – scripts that build the portfolio pages
 
-The approved brand guidelines PDF is the one sent on 7 December 2026. Add it to this repo as `guidelines/SORA-brand-guidelines.pdf`.
+- `guidelines/` – the approved brand guidelines PDF (7 December 2026, 38 pages)
