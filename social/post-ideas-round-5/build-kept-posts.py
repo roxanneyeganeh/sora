@@ -72,7 +72,7 @@ add('Editorial',CR,cover(ph('umber','watch'),1080,760,'left:0;top:0')+s('Every c
 tag=A('left:430px;top:600px;background:#fff;border-radius:10px;padding:16px 22px;box-shadow:0 6px 20px #0002;font:500 24px/1.35 Work Sans','Sous-Bois candle, 40 hours<br><span style="font-weight:400;color:#6F6F6F">£68</span>')+A('left:476px;top:586px;width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-bottom:14px solid #fff')
 bag=A('left:40px;bottom:40px;width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center','<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>')
 def tagc(cx,y,name,price): return A(f'left:{cx}px;top:{y}px;transform:translateX(-50%);background:#fff;border-radius:10px;padding:16px 22px;box-shadow:0 6px 20px #0002;font:500 24px/1.35 Work Sans;white-space:nowrap;text-align:center',f'{name}<br><span style="font-weight:400;color:#6F6F6F">{price}</span>')+A(f'left:{cx-14}px;top:{y-14}px;width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-bottom:14px solid #fff')
-add('Shoppable post',PB,zoom(ph('moss','hour'),1280,1600,627,760,.95)+tagc(540,800,'Sous-Bois candle, 40 hours','£68'))
+add('Shoppable post',PB,zoom(ph('moss','hour'),1280,1600,627,760,.95)+tag)
 # 18 window light
 add('Window light',INK,zoom(GOLD,1600,1002,535,520,1.9,extra='filter:saturate(1.1)'),True)
 # 19 sketch line art in white on colour

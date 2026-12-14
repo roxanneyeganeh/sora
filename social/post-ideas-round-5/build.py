@@ -51,7 +51,7 @@ add('Silhouette pattern',G['sand'][1],''.join(sil(O[(r*4+c)%6],'watch' if (r+c)%
 add('One shape, six glazes',INK,''.join(sil(k,'watch',30+i*150,405,540) for i,k in enumerate(O)),True)
 # shoppable
 def tagc(cx,y,name,price): return A(f'left:{cx}px;top:{y}px;transform:translateX(-50%);background:#fff;border-radius:10px;padding:16px 22px;box-shadow:0 6px 20px #0002;font:500 24px/1.35 Work Sans;white-space:nowrap;text-align:center',f'{name}<br><span style="font-weight:400;color:#6F6F6F">{price}</span>')+A(f'left:{cx-14}px;top:{y-14}px;width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-bottom:14px solid #fff')
-add('Shoppable, Crépuscule',PB,zoom(ph('terracotta','watch'),1280,1600,649,741,.95)+tagc(540,880,'Crépuscule candle, 80 hours','£98'))
+add('Shoppable, Crépuscule',PB,zoom(ph('terracotta','watch'),1280,1600,649,741,.95)+tagbox(560,760,'Crépuscule candle, 80 hours','£98'))
 add('Shoppable, two pieces',PB,cover(ph('sand','hour'),538,1350,'left:0;top:0')+cover(ph('lichen','watch'),538,1350,'left:542px;top:0')+tagbox(120,820,'Aurore, 40 hours','£68')+tagbox(640,560,'Brume, 80 hours','£98')+BAG)
 def wrap(n,bgc,inner,dark):
     m=A('left:50%;bottom:48px;transform:translateX(-50%);z-index:50',logo(CR if dark else INK,52))
