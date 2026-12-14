@@ -102,7 +102,7 @@ add('Out of the frame',CR,A(f"left:150px;top:470px;width:780px;height:740px;back
 import random; random.seed(4); torn='polygon(0 58%,'+','.join(f'{x/2:.1f}% {58+random.uniform(-1.6,1.6)+2*np.sin(x/9):.2f}%' for x in range(2,200,3))+',100% 57%,100% 100%,0 100%)'
 add('Torn paper',INK,film(50,50)+A(f"left:0;top:0;width:1080px;height:1350px;background:{CR};clip-path:{torn};filter:drop-shadow(0 -6px 8px #0004)")+hand('every piece starts<br>with a little uncertainty',70,'left:70px;top:900px;color:#0D0B09;line-height:1.05'),True)
 # 30 four sizes grid? -> golden hour full with handwritten date-free note
-add('Night, cropped tight',INK,zoom(NIGHT,1600,1002,420,470,2.0),True)
+add('Night, cropped tight',INK,zoom(NIGHT,1600,1002,445,502,2.8),True)
 def wrap(n,bgc,inner,dark):
     m=A('left:50%;bottom:48px;transform:translateX(-50%);z-index:50',logo(CR if dark else INK,52))
     if n in ('Shoppable post','Spotlight'): m=''

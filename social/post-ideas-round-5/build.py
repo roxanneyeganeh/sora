@@ -30,7 +30,7 @@ def spot(c1): return A(f'left:0;top:0;width:1080px;height:1350px;background:radi
 def tagbox(x,y,name,price): return A(f'left:{x}px;top:{y}px;background:#fff;border-radius:10px;padding:16px 22px;box-shadow:0 6px 20px #0002;font:500 24px/1.35 Work Sans;white-space:nowrap',f'{name}<br><span style="font-weight:400;color:#6F6F6F">{price}</span>')+A(f'left:{x+46}px;top:{y-14}px;width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-bottom:14px solid #fff')
 BAG=A('left:40px;bottom:40px;width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center','<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>')
 # close-ups
-add('Night, the tall piece',INK,zoom(NIGHT,1600,1002,767,400,2.2),True)
+add('Night, the tall piece',INK,zoom(NIGHT,1600,1002,740,352,2.7),True)
 add('Golden hour, the tall vase',INK,zoom(GOLD,1600,1002,943,245,3.0),True)
 add('Golden hour, two small pieces',INK,zoom(GOLD,1600,1002,417,535,3.0),True)
 add('Clay, close up',INK,zoom(F(48),1200,600,600,260,3.2),True)
