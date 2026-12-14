@@ -7,7 +7,7 @@ NM={'sand':'Aurore','lichen':'Brume','terracotta':'Crépuscule','umber':'Braise'
 P=[(f'{S}p-{k}-{f}.jpg',f'{NM[k]}, {"40" if f=="hour" else "80"} hours') for k,f in [('sand','hour'),('sand','watch'),('lichen','hour'),('lichen','watch'),('terracotta','hour'),('terracotta','watch'),('umber','hour'),('umber','watch'),('moss','watch'),('peat','hour')]]
 F=[('film',f'{FD}film-{n}.png',c) for n,c in [(48,'Every piece starts with a little uncertainty.'),(49,'Each one takes on a shape of its own.'),(50,'No two curves are ever the same.'),(52,'Every candle is carefully hand-poured.'),(53,'Uniquely made. Yours to enjoy.')]]
 items=[('img',)+d for d in D]+[('img',)+p for p in P]+F
-TH={'minuit':dict(card='#2F2822',line='#433B33',txt='#EDE9E1',sub='#8A8278',ic='#EDE9E1'),'cream':dict(card='#F5F2EC',line='#CFC8BC',txt='#0D0B09',sub='#6B635A',ic='#0D0B09')}
+TH={'minuit':dict(card='#FFFFFF',line='#433B33',txt='#0D0B09',sub='#6B635A',ic='#0D0B09'),'cream':dict(card='#FFFFFF',line='#CFC8BC',txt='#0D0B09',sub='#6B635A',ic='#0D0B09')}
 def icons(c):
     s=f'fill="none" stroke="{c}" stroke-width="1.6"'
     return (f'<svg width="38" height="38" viewBox="0 0 24 24" {s}><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>'
