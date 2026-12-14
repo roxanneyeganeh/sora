@@ -331,10 +331,25 @@ page(title('Product shots')
      + left(f'<p>One piece, centred, on a warm off-white (#F2EFEA) with a soft natural shadow. Shot from slightly above so the rim and the inside glaze are visible.</p><p class="mono" style="margin-top:20px;font-size:12px;color:{STONE}">4:5 · 1280 × 1600 · #F2EFEA</p>')
      + at(RX, pp, w=RW, extra=f'display:grid;grid-template-columns:repeat(3,{pw}px);gap:12px'), '', '09 Photography')
 
-# ---------- 31 film
+# ---------- 31 film: six scenes
+FD = 'file:///home/claude/brand/film/'
+scenes = [('1. Wedging', 'Every piece starts with a little uncertainty.', 48), ('2. Throwing', 'Each one takes on a shape of its own.', 49),
+          ('3. Shaping', 'No two curves are ever the same.', 50), ('4. Glazing', 'Every glaze creates a finish that’s one of a kind.', 51),
+          ('5. Pouring', 'Every candle is carefully hand-poured.', 52), ('6. The finished piece', 'Uniquely made. Yours to enjoy.', 53)]
+sc = ''.join(f'<div><img src="{FD}film-{n}.png" style="width:100%;height:auto;display:block;{L}"><h3 style="margin-top:14px;font-size:20px">{a}</h3><p class="mute" style="font-size:14px;margin-top:4px">{b}</p></div>' for a, b, n in scenes)
+page(title('Film') + at(64, sc, extra='display:grid;grid-template-columns:repeat(3,1fr);gap:28px 32px'), '', '10 Film')
+
+# ---------- 32 film: scene 4
+page(title('Scene 4, Glazing') + img(f'{FD}film-54.png', 64, 1344, line=False), 'ink', '10 Film')
+
+# ---------- 33 film: rule and specs
 page(title('Film')
-     + left(f'<p style="font-size:20px;line-height:1.4">Every piece starts with a little uncertainty.</p><p style="margin-top:20px">A 34-second film follows a ceramic from clay to flame. Shot in daylight, warm and close, so texture leads. It plays muted on loop on the homepage, with one line of subtitle per scene, and must make sense without sound.</p><p class="mono" style="font-size:12px;color:{STONE};margin-top:20px">34 s · 1920 × 960 · 24 fps · muted loop</p>')
-     + img(f'{S}film-poster.jpg', RX, RW, line=False), 'ink', '10 Film')
+     + left('<p>Six scenes in the order the piece is made, each with one short caption, ending on the logo. Natural, warm colour. Shown inset on Cream, never full screen.</p>'
+            '<p>The order of making is the story: clay, wheel, shape, glaze, wax, finished piece. It needs no voice-over.</p>'
+            '<p>Each caption says that no two are alike in a different way.</p>')
+     + img(f'{FD}film-55.png', RX, RW)
+     + at(RX, '<table><tr><td style="width:200px">Length</td><td>34 seconds</td></tr><tr><td>Format</td><td class="mono">1920 × 960, 24 fps</td></tr><tr><td>Captions</td><td>Inter Tight, centred, lower third</td></tr><tr><td>On the website</td><td>Muted, loops</td></tr></table>', w=RW, top=T + RW//2 + 32),
+     '', '10 Film')
 
 # ---------- 32 desktop
 dsk = ['01-home-hero', '02-home-night', '03-home-intro', '04-home-drawings', '08-shop', '09-product']
