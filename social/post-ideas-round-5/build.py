@@ -54,6 +54,7 @@ add('Shoppable, Crépuscule',PB,cover(ph('terracotta','watch'))+tagbox(560,760,'
 add('Shoppable, two pieces',PB,cover(ph('sand','hour'),538,1350,'left:0;top:0')+cover(ph('lichen','watch'),538,1350,'left:542px;top:0')+tagbox(120,820,'Aurore, 40 hours','£68')+tagbox(640,560,'Brume, 80 hours','£98')+BAG)
 def wrap(n,bgc,inner,dark):
     m=A('left:50%;bottom:48px;transform:translateX(-50%);z-index:50',logo(CR if dark else INK,52))
+    if n in ('Shoppable post','Shoppable, Crépuscule'): m=''
     return f'<section class="post" style="background:{bgc}">{inner}{m}</section>'
 css=b.CSS+"@font-face{font-family:'Pen';src:url('file:///tmp/fonts/node_modules/@fontsource/nanum-pen-script/files/nanum-pen-script-latin-400-normal.woff2')}.post{width:1080px;height:1350px;position:relative;overflow:hidden;padding:0}"
 open('posts.html','w').write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body style="margin:0">{"".join(wrap(*x) for x in p)}</body></html>')
