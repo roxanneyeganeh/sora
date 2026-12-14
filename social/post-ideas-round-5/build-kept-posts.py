@@ -30,7 +30,7 @@ add('Glaze texture, close up',INK,zoom(ph('moss','hour'),1280,1600,640,860,3.2),
 # 3 rim and wick
 add('Rim and wick',PB,zoom(ph('sand','watch'),1280,1600,640,530,2.6)+t('Aurore',72,'left:56px;top:70px'))
 # 4 hard shadow still life
-add('Hard shadow',G['lichen'][1],im(cut('peat','watch'),'left:480px;top:330px;height:820px;filter:brightness(0) opacity(.12) blur(10px);transform:skewX(-48deg) scaleY(.55);transform-origin:50% 100%')+im(cut('peat','watch'),'left:400px;top:330px;height:820px'))
+add('Hard shadow',G['lichen'][1],im(cut('peat','watch'),'left:416px;top:265px;height:820px;filter:brightness(0) opacity(.12) blur(10px);transform:skewX(-48deg) scaleY(.55);transform-origin:50% 100%')+im(cut('peat','watch'),'left:336px;top:265px;height:820px'))
 # 5 spotlight
 add('Spotlight',INK,A('left:0;top:0;width:1080px;height:1350px;background:radial-gradient(ellipse 520px 700px at 50% 52%,#4A3424,#0D0B09 70%)')+A('left:290px;top:1080px;width:500px;height:70px;border-radius:50%;background:radial-gradient(#000a,transparent 70%)')+im(cut('umber','watch'),'left:50%;top:300px;transform:translateX(-50%);height:800px')+t('Braise',60,'left:50%;top:110px;transform:translateX(-50%);color:#C9B9A6',250),True)
 # 6 black and white documentary
@@ -71,9 +71,9 @@ add('Editorial',CR,cover(ph('umber','watch'),1080,760,'left:0;top:0')+s('Every c
 # 17 shoppable tag
 tag=A('left:430px;top:600px;background:#fff;border-radius:10px;padding:16px 22px;box-shadow:0 6px 20px #0002;font:500 24px/1.35 Work Sans','Sous-Bois candle, 40 hours<br><span style="font-weight:400;color:#6F6F6F">£68</span>')+A('left:476px;top:586px;width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-bottom:14px solid #fff')
 bag=A('left:40px;bottom:40px;width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center','<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>')
-add('Shoppable post',PB,cover(ph('moss','hour'))+tag+bag)
+add('Shoppable post',PB,cover(ph('moss','hour'))+tag)
 # 18 window light
-add('Window light',INK,zoom(GOLD,1600,1002,560,420,1.6,extra='filter:saturate(1.1)'),True)
+add('Window light',INK,zoom(GOLD,1600,1002,535,520,1.9,extra='filter:saturate(1.1)'),True)
 # 19 sketch line art in white on colour
 add('Drawn first',G['terracotta'][1],A(f"left:0;top:0;width:1080px;height:1350px;background:url('{PK}SORA-sketches-candles.png') 18% 45%/auto 190%;filter:invert(1) grayscale(1) brightness(1.6);mix-blend-mode:screen;opacity:.7")+im(cut('terracotta','watch'),f'left:600px;top:420px;height:780px;{SH}'),True)
 # 20 triptych strips
@@ -104,7 +104,7 @@ add('Torn paper',INK,film(50,50)+A(f"left:0;top:0;width:1080px;height:1350px;bac
 add('Night, cropped tight',INK,zoom(NIGHT,1600,1002,420,470,2.0),True)
 def wrap(n,bgc,inner,dark):
     m=A('left:50%;bottom:48px;transform:translateX(-50%);z-index:50',logo(CR if dark else INK,52))
-    if n=='Shoppable post': m=''
+    if n in ('Shoppable post','Spotlight'): m=''
     return f'<section class="post" style="background:{bgc}">{inner}{m}</section>'
 css=b.CSS+"@font-face{font-family:'Pen';src:url('file:///tmp/fonts/node_modules/@fontsource/nanum-pen-script/files/nanum-pen-script-latin-400-normal.woff2')}.post{width:1080px;height:1350px;position:relative;overflow:hidden;padding:0}"
 open('posts.html','w').write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body style="margin:0">{"".join(wrap(*x) for x in p)}</body></html>')
