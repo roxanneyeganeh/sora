@@ -11,13 +11,14 @@ for i,g in enumerate(rim): src[f'Rim and wick, {g}']=f'{I7}rim-{i+1:02d}.png'
 pats=['on black','staggered','one glaze','dense','sizes']
 for i,g in enumerate(pats): src[f'Silhouette pattern, {g}']=f'{I7}pat-{i+1:02d}.png'
 extra={}
-if os.path.exists('/home/claude/tallbox/post.png'): src['The box, both sizes']='/home/claude/tallbox/post.png'
+BOXES=[('Terracotta','orange'),('Sous-Bois','moss'),('Brume','lichen'),('Minuit','peat')]
+for a,k in BOXES: src[f'The box, both sizes, tall in {a}']=f'/home/claude/tallbox/post-{k}.png'
 board=open(I6+'final/names.txt').read().split('\n')
 order=[]
 for n in board:
     order.append(n)
     if n=='Rim and wick': order+= [f'Rim and wick, {g}' for g in rim]
-    if n=='The box' and 'The box, both sizes' in src: order.append('The box, both sizes')
+    if n=='The box': order+=[f'The box, both sizes, tall in {a}' for a,k in BOXES]
     if n=='Silhouette pattern': order+= [f'Silhouette pattern, {g}' for g in pats]
 fin=I6+'final'
 for f in os.listdir(fin):
