@@ -2,11 +2,8 @@ import asyncio, sys
 sys.path.insert(0,'/home/claude/brand')
 import build as b
 S='file:///home/claude/site/'; SP='file:///home/claude/social/'; FD='file:///home/claude/brand/film/'
-D=[(f'{SP}SORA-social-post-{i:02d}.png',c) for i,c in enumerate(['No two alike','Sous-Bois, 40 hours','Every ceramic is shaped and glazed by hand.','Every glaze creates a finish that’s one of a kind.','Candles lit, the only light in the room.','Minuit, 80 hours','Aurore, Brume, Crépuscule, Braise, Sous-Bois, Minuit.','A piece entirely its own, and entirely yours.','Crépuscule'],1)]
-NM={'sand':'Aurore','lichen':'Brume','terracotta':'Crépuscule','umber':'Braise','moss':'Sous-Bois','peat':'Minuit'}
-P=[(f'{S}p-{k}-{f}.jpg',f'{NM[k]}, {"40" if f=="hour" else "80"} hours') for k,f in [('sand','hour'),('sand','watch'),('lichen','hour'),('lichen','watch'),('terracotta','hour'),('terracotta','watch'),('umber','hour'),('umber','watch'),('moss','watch'),('peat','hour')]]
-F=[('film',f'{FD}film-{n}.png',c) for n,c in [(48,'Every piece starts with a little uncertainty.'),(49,'Each one takes on a shape of its own.'),(50,'No two curves are ever the same.'),(52,'Every candle is carefully hand-poured.'),(53,'Uniquely made. Yours to enjoy.')]]
-items=[('img',)+d for d in D]+[('img',)+p for p in P]+F
+caps=open('/home/claude/social2/captions.txt').read().split('\n')
+items=[('img',f'file:///home/claude/social2/SORA-post-{i+1:02d}.png',c) for i,c in enumerate(caps)]
 TH={'minuit':dict(card='#FFFFFF',line='#433B33',txt='#0D0B09',sub='#6B635A',ic='#0D0B09'),'cream':dict(card='#FFFFFF',line='#CFC8BC',txt='#0D0B09',sub='#6B635A',ic='#0D0B09')}
 def icons(c):
     s=f'fill="none" stroke="{c}" stroke-width="1.6"'

@@ -1,7 +1,7 @@
 import numpy as np, subprocess, math, os
 from PIL import Image
 W,H=3840,2160; cw,ch=779,1202; gx=54; gy=40; step=ch+gy; x0=(W-(4*cw+3*gx))//2
-cols=[[0,9,19,4,15,22],[2,13,20,7,17,23],[3,10,5,21,16,8],[6,11,1,14,18,12]]
+cols=[[0,4,8,12,16,20],[1,5,9,13,17,21],[2,6,10,14,18,22],[3,7,11,15,19,23]]
 up=[True,False,True,False]
 fps=60; dur=13.3; moves=[2.45,5.95,9.45]; md=1.3
 def ease(u): return 4*u*u*u if u<.5 else 1-(-2*u+2)**3/2
@@ -19,7 +19,7 @@ for k,bg in {'minuit':(0x28,0x22,0x1D),'cream':(0xED,0xE9,0xE1)}.items():
             im=Image.open(f'cards/{k}-{i:02d}.png'); st.paste(im,(0,H+j*step),im)
         strips.append(np.asarray(st).astype(np.float32))
     frame=np.zeros((H,W,3),np.uint8); frame[:]=bg
-    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(fps),'-i','-','-c:v','libx264','-crf','18','-preset','veryfast','-pix_fmt','yuv420p','-movflags','+faststart',f'tmp-{k}.mp4'],stdin=subprocess.PIPE)
+    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(fps),'-i','-','-c:v','libx264','-crf','12','-preset','slow','-profile:v','high','-level:v','5.2','-x264-params','ref=4:keyint=120:min-keyint=60','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-pix_fmt','yuv420p','-movflags','+faststart',f'tmp-{k}.mp4'],stdin=subprocess.PIPE)
     for f in range(round(fps*dur)):
         t=f/fps
         for c in range(4):
