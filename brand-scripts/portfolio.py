@@ -152,7 +152,7 @@ page(f'<div class="abs frame img" style="left:64px;top:96px;width:960px;height:6
      'ink', 'Website', 'Desktop')
 
 # 17 website mobile
-mob = ['01-home-hero', '03-home-intro', '04-home-drawings', '08-shop', '09-product']
+mob = ['01-home-hero', '04-home-drawings', '08-shop', '09-product', '11-footer']
 mg = ''.join(f'<div class="mframe img" style="height:640px;background-image:url({GR}mobile-{d}.png);background-position:top"></div>' for d in mob)
 page(f'<div class="abs" style="left:64px;top:96px"><h2 style="margin-top:0">Mobile</h2></div>'
      f'<div class="abs" style="left:64px;right:64px;top:220px;display:grid;grid-template-columns:repeat(5,1fr);gap:28px">{mg}</div>', '', 'Website', 'Mobile')

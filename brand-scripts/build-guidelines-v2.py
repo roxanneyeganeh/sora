@@ -352,7 +352,7 @@ dg = ''.join(f'<div class="frame"><img src="{GR}desktop-{d}.png" style="width:10
 page(title('Desktop') + at(64, dg, extra='display:grid;grid-template-columns:repeat(3,1fr);gap:24px'), 'ink', '11 Website')
 
 # ---------- 33 mobile
-mob = ['01-home-hero', '03-home-intro', '04-home-drawings', '08-shop', '09-product']
+mob = ['01-home-hero', '04-home-drawings', '08-shop', '09-product', '11-footer']
 mg = ''.join(f'<div class="mframe"><img src="{GR}mobile-{d}.png" style="width:100%;height:auto;display:block"></div>' for d in mob)
 page(title('Mobile') + at(64, mg, extra='display:grid;grid-template-columns:repeat(5,1fr);gap:28px'), '', '11 Website')
 
