@@ -64,7 +64,7 @@ th{{font:400 13px/1.4 'Work Sans';color:{STONE}}}
 .frame{{border:1.5px solid #4A433C;border-radius:10px;overflow:hidden}}
 .mframe{{border:1.5px solid #BDB5A8;border-radius:22px;overflow:hidden}}
 .mult{{mix-blend-mode:multiply}}
-.tx>p:first-child,.tx>h3:first-child,.tx>span:first-child,.tx>div:first-child,.tx>div:first-child>span:first-child,.tx>div:first-child>h3:first-child,.tx>div:first-child>.lab:first-child{{text-box:trim-start cap alphabetic}}
+.tx>p:first-child,.tx>h3:first-child,.tx>span:first-child,.tx>.lab:first-child,.tx>div>span.lab:first-child,.tx>div>h3:first-child{{text-box:trim-start cap alphabetic}}
 .tx>table:first-child tr:first-child>*{{padding-top:0;text-box:trim-start cap alphabetic}}
 """
 
@@ -143,7 +143,7 @@ page(title('Construction')
             '<tr><td>Row gap</td><td class="mono">30</td><td>A quarter of cap height. Keeps the two rows reading as one block.</td></tr>'
             '<tr><td>O</td><td class="mono">r 56</td><td>A true circle, full cap height.</td></tr>'
             '<tr><td>A crossbar</td><td class="mono">81</td><td>Placed low, giving the A a wide base.</td></tr></table>')
-     + img('file:///home/claude/grid/SORA-logo-construction-F2EFEA-4x5-4K.png', RX, int(H*0.8)), '', '02 Logo')
+     + at(RX, f'<img src="file:///home/claude/grid/SORA-logo-construction-F2EFEA-4x5-4K.png" style="height:{H-2}px;width:auto;display:block">', w=RW, extra=f'height:{H}px;background:#F2EFEA;{L};display:flex;justify-content:center'), '', '02 Logo')
 
 # ---------- 08 clear space
 cs = 300
@@ -152,8 +152,8 @@ xm = 'class="mono abs" style="font-size:12px;color:#B5603A;'
 page(title('Clear space and size')
      + left('<p>Clear space on every side equals the width of the O, marked x. Nothing enters that zone: no type, no image edge, no other mark.</p><p>The O scales with the mark, so the rule holds at any size.</p>'
             '<table style="margin-top:32px"><tr><th>Minimum size</th><th>Height</th></tr><tr><td>Screen</td><td class="mono">40 px</td></tr><tr><td>Print</td><td class="mono">10 mm</td></tr><tr><td>Blind emboss</td><td class="mono">22 mm</td></tr></table>')
-     + at(RX, f'<div style="position:relative;display:inline-block;padding:{pad}px;{L}">{logo(INK,cs)}'
-              f'<span {xm}top:8px;left:50%">x</span><span {xm}left:8px;top:50%">x</span><span {xm}right:8px;top:50%">x</span><span {xm}bottom:8px;left:50%">x</span></div>', w=RW),
+     + at(RX, f'<div style="position:relative;display:inline-block;padding:{pad}px;outline:1px solid #B5603A55">{logo(INK,cs)}'
+              f'<span {xm}top:8px;left:50%">x</span><span {xm}left:8px;top:50%">x</span><span {xm}right:8px;top:50%">x</span><span {xm}bottom:8px;left:50%">x</span></div>', w=RW, extra=f'height:{H}px;{L};display:flex;align-items:center;justify-content:center'),
      '', '02 Logo')
 
 # ---------- 09 logo colour
@@ -325,11 +325,12 @@ page(title('Golden hour')
      + img(f'{S}mk/gold-1.jpg', RX, RW), '', '09 Photography')
 
 # ---------- 30 product shots
-pw = 264
-pp = ''.join(f'<img src="{S}p-{k}-{"hour" if i < 3 else "watch"}.jpg" style="width:{pw}px;height:auto;display:block;{L}">' for i, (n, m, k, s) in enumerate(GLAZES))
+pp = ''.join(f'<img src="{S}p-{k}-{"hour" if i < 3 else "watch"}.jpg" style="width:100%;height:auto;display:block;{L}">' for i, (n, m, k, s_) in enumerate(GLAZES))
+pw6 = (1472 - 5*16) / 6
 page(title('Product shots')
-     + left(f'<p>One piece, centred, on a warm off-white (#F2EFEA) with a soft natural shadow. Shot from slightly above so the rim and the inside glaze are visible.</p><p class="mono" style="margin-top:20px;font-size:12px;color:{STONE}">4:5 · 1280 × 1600 · #F2EFEA</p>')
-     + at(RX, pp, w=RW, extra=f'display:grid;grid-template-columns:repeat(3,{pw}px);gap:12px'), '', '09 Photography')
+     + at(64, pp, extra='display:grid;grid-template-columns:repeat(6,1fr);gap:16px')
+     + left(f'<p>One piece, centred, on a warm off-white (#F2EFEA) with a soft natural shadow. Shot from slightly above so the rim and the inside glaze are visible.</p><p class="mono" style="margin-top:20px;font-size:12px;color:{STONE}">4:5 · 1280 × 1600 · #F2EFEA</p>', w=640, top=T + round(pw6*1.25) + 40),
+     '', '09 Photography')
 
 # ---------- 31 film: six scenes
 FD = 'file:///home/claude/brand/film/'
@@ -338,18 +339,6 @@ scenes = [('1. Wedging', 'Every piece starts with a little uncertainty.', 48), (
           ('5. Pouring', 'Every candle is carefully hand-poured.', 52), ('6. The finished piece', 'Uniquely made. Yours to enjoy.', 53)]
 sc = ''.join(f'<div><img src="{FD}film-{n}.png" style="width:100%;height:auto;display:block;{L}"><h3 style="margin-top:14px;font-size:20px">{a}</h3><p class="mute" style="font-size:14px;margin-top:4px">{b}</p></div>' for a, b, n in scenes)
 page(title('Film') + at(64, sc, extra='display:grid;grid-template-columns:repeat(3,1fr);gap:28px 32px'), '', '10 Film')
-
-# ---------- 32 film: scene 4
-page(title('Scene 4, Glazing') + img(f'{FD}film-54.png', 64, 1344, line=False), 'ink', '10 Film')
-
-# ---------- 33 film: rule and specs
-page(title('Film')
-     + left('<p>Six scenes in the order the piece is made, each with one short caption, ending on the logo. Natural, warm colour. Shown inset on Cream, never full screen.</p>'
-            '<p>The order of making is the story: clay, wheel, shape, glaze, wax, finished piece. It needs no voice-over.</p>'
-            '<p>Each caption says that no two are alike in a different way.</p>')
-     + img(f'{FD}film-55.png', RX, RW)
-     + at(RX, '<table><tr><td style="width:200px">Length</td><td>34 seconds</td></tr><tr><td>Format</td><td class="mono">1920 × 960, 24 fps</td></tr><tr><td>Captions</td><td>Inter Tight, centred, lower third</td></tr><tr><td>On the website</td><td>Muted, loops</td></tr></table>', w=RW, top=T + RW//2 + 32),
-     '', '10 Film')
 
 # ---------- 32 desktop
 dsk = ['01-home-hero', '02-home-night', '03-home-intro', '04-home-drawings', '08-shop', '09-product']
