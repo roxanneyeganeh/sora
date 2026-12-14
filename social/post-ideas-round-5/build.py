@@ -39,7 +39,7 @@ add('Finished glaze, close up',INK,zoom(F(53),1200,600,600,230,3.4),True)
 add('The foot, close up',PB,zoom(ph('terracotta','watch'),1280,1600,640,1130,2.4))
 add('Banding, close up',INK,zoom(ph('umber','watch'),1280,1600,640,800,3.0),True)
 # still life
-add('Hard shadow, Crépuscule',G['sand'][1],im(cut('terracotta','hour'),'left:180px;top:520px;height:640px;filter:brightness(0) opacity(.25);transform:skewX(42deg) scaleY(.55);transform-origin:50% 100%')+im(cut('terracotta','hour'),'left:300px;top:520px;height:640px'))
+add('Soft shadow, Crépuscule','#E9C9B8',im(cut('terracotta','hour'),'left:212px;top:355px;height:640px;filter:brightness(0) opacity(.12) blur(10px);transform:skewX(42deg) scaleY(.5);transform-origin:50% 100%')+im(cut('terracotta','hour'),'left:272px;top:355px;height:640px'))
 add('Spotlight, Sous-Bois',INK,spot('#2E3A2A')+A('left:290px;top:1080px;width:500px;height:70px;border-radius:50%;background:radial-gradient(#000a,transparent 70%)')+im(cut('moss','watch'),'left:50%;top:300px;transform:translateX(-50%);height:800px')+t('Sous-Bois',60,'left:50%;top:110px;transform:translateX(-50%);color:#B9C2AE;white-space:nowrap'),True)
 add('Spotlight, two sizes',INK,spot('#3A2C22')+A('left:220px;top:1080px;width:640px;height:70px;border-radius:50%;background:radial-gradient(#000a,transparent 70%)')+im(cut('peat'),'left:250px;top:690px;height:420px')+im(cut('peat','watch'),'left:560px;top:330px;height:780px')+t('Minuit',60,'left:50%;top:110px;transform:translateX(-50%);color:#C9B9A6'),True)
 # sketch overlays
