@@ -332,6 +332,12 @@ page(title('Product shots')
      + left(f'<p>One piece, centred, on a warm off-white (#F2EFEA) with a soft natural shadow. Shot from slightly above so the rim and the inside glaze are visible.</p><p class="mono" style="margin-top:20px;font-size:12px;color:{STONE}">4:5 · 1280 × 1600 · #F2EFEA</p>', w=640, top=T + round(pw6*1.25) + 40),
      '', '09 Photography')
 
+# ---------- 30b film: full width
+page(f'<img class="abs" src="{S}film-poster.jpg" style="left:0;top:0;width:1600px;height:auto">'
+     f'<div class="abs" style="left:64px;top:840px"><h3 style="margin-top:12px;font-size:30px;font-weight:300">Every piece starts with a little uncertainty.</h3></div>'
+     f'<div class="abs" style="left:880px;top:840px;width:650px"><p style="font-size:14px;max-width:none">A 34-second film follows a ceramic from clay to flame. Shot in daylight, warm and close, so texture leads. It plays muted on loop on the homepage, with one line of subtitle per scene, and must make sense without sound.</p><p class="mono" style="font-size:12px;color:{STONE};letter-spacing:.1em;margin-top:10px">34 s · 1920 × 960 · 24 fps · muted loop</p></div>',
+     'ink', '10 Film')
+
 # ---------- 31 film: six scenes
 FD = 'file:///home/claude/brand/film/'
 scenes = [('1. Wedging', 'Every piece starts with a little uncertainty.', 48), ('2. Throwing', 'Each one takes on a shape of its own.', 49),
