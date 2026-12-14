@@ -39,7 +39,7 @@ add('Finished glaze, close up',INK,zoom(F(53),1200,600,600,230,3.4),True)
 add('The foot, close up',PB,zoom(ph('terracotta','watch'),1280,1600,640,1130,2.4))
 add('Banding, close up',INK,zoom(ph('umber','watch'),1280,1600,640,800,3.0),True)
 # still life
-add('Soft shadow, Crépuscule','#E9C9B8',im(cut('terracotta','hour'),'left:212px;top:355px;height:640px;filter:brightness(0) opacity(.12) blur(10px);transform:skewX(42deg) scaleY(.5);transform-origin:50% 100%')+im(cut('terracotta','hour'),'left:272px;top:355px;height:640px'))
+add('Soft shadow, Crépuscule','#E9C9B8',im(cut('terracotta','hour'),'left:262px;top:355px;height:640px;filter:brightness(0) opacity(.12) blur(10px);transform:skewX(42deg) scaleY(.5);transform-origin:50% 100%')+im(cut('terracotta','hour'),'left:322px;top:355px;height:640px'))
 add('Spotlight, Sous-Bois',INK,spot('#2E3A2A')+A('left:290px;top:1080px;width:500px;height:70px;border-radius:50%;background:radial-gradient(#000a,transparent 70%)')+im(cut('moss','watch'),'left:50%;top:300px;transform:translateX(-50%);height:800px')+t('Sous-Bois',60,'left:50%;top:110px;transform:translateX(-50%);color:#B9C2AE;white-space:nowrap'),True)
 add('Spotlight, two sizes',INK,spot('#3A2C22')+A('left:220px;top:1080px;width:640px;height:70px;border-radius:50%;background:radial-gradient(#000a,transparent 70%)')+im(cut('peat'),'left:250px;top:690px;height:420px')+im(cut('peat','watch'),'left:560px;top:330px;height:780px')+t('Minuit',60,'left:50%;top:110px;transform:translateX(-50%);color:#C9B9A6'),True)
 # sketch overlays
@@ -50,7 +50,8 @@ add('Shape and glaze',CR,A(f"left:0;top:0;width:540px;height:1350px;background:{
 add('Silhouette pattern',G['sand'][1],''.join(sil(O[(r*4+c)%6],'watch' if (r+c)%2 else 'hour',40+c*262,60+r*320,280 if (r+c)%2 else 230,G[O[(r*4+c)%6]][1] if (r*4+c)%6!=0 else '#EDE9E1') for r in range(4) for c in range(4)))
 add('One shape, six glazes',INK,''.join(sil(k,'watch',30+i*150,405,540) for i,k in enumerate(O)),True)
 # shoppable
-add('Shoppable, Crépuscule',PB,cover(ph('terracotta','watch'))+tagbox(560,760,'Crépuscule candle, 80 hours','£98')+BAG)
+def tagc(cx,y,name,price): return A(f'left:{cx}px;top:{y}px;transform:translateX(-50%);background:#fff;border-radius:10px;padding:16px 22px;box-shadow:0 6px 20px #0002;font:500 24px/1.35 Work Sans;white-space:nowrap;text-align:center',f'{name}<br><span style="font-weight:400;color:#6F6F6F">{price}</span>')+A(f'left:{cx-14}px;top:{y-14}px;width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-bottom:14px solid #fff')
+add('Shoppable, Crépuscule',PB,zoom(ph('terracotta','watch'),1280,1600,649,741,.95)+tagc(540,880,'Crépuscule candle, 80 hours','£98'))
 add('Shoppable, two pieces',PB,cover(ph('sand','hour'),538,1350,'left:0;top:0')+cover(ph('lichen','watch'),538,1350,'left:542px;top:0')+tagbox(120,820,'Aurore, 40 hours','£68')+tagbox(640,560,'Brume, 80 hours','£98')+BAG)
 def wrap(n,bgc,inner,dark):
     m=A('left:50%;bottom:48px;transform:translateX(-50%);z-index:50',logo(CR if dark else INK,52))
