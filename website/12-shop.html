@@ -106,6 +106,7 @@ body,header{background:#F3F1EC!important}
 .ground .sh.wide{width:56%}
 .ground .c{position:absolute;left:0;right:0;bottom:7%;text-align:center;background:none;padding:0}
 .ground .c span{color:#777}
+@media(max-width:700px){.ground a{height:74vw}}
 
 /* shop caption: "Brume, 80 hours  £98" — size in grey, price in black */
 .ground .c b{font-weight:inherit}
@@ -154,7 +155,7 @@ let mode='Both';$('#tg').innerHTML=[['Both','All'],['Hour','40 hours'],['Watch',
 function cell(n,f){return `<a href="12-product.html#${low(n)}-${low(f)}"><img class="v ${f==='Hour'?'h':'w'}" style="opacity:1" src="g-${low(n)}-${low(f)}.webp" alt="The ${n} ${L[f]} candle"><p class="c"><b class="gn">${n}</b><span class="cn"> candle</span><span class="sep">, </span><span class="sz">${L[f]}</span><span class="pr">${money(PRICE[f])}</span></p></a>`}
 function r(){const g=$('#ground');g.className='ground';
  const items=N.flatMap(n=>['Hour','Watch'].filter(f=>mode==='Both'||mode===f).map(f=>cell(n,f)));
- const rows=[];for(let k=0;k<items.length;k+=3)rows.push(`<div class="rowg" style="--n:3">${items.slice(k,k+3).join('')}</div>`);g.innerHTML=rows.join('');
+ const rows=[];const per=matchMedia('(max-width:700px)').matches?2:3;for(let k=0;k<items.length;k+=per)rows.push(`<div class="rowg" style="--n:${per}">${items.slice(k,k+per).join('')}</div>`);g.innerHTML=rows.join('');
  $$('#tg button').forEach(b=>b.classList.toggle('on',b.dataset.s===mode))}
-$$('#tg button').forEach(b=>b.onclick=()=>{mode=b.dataset.s;r()});r();
+$$('#tg button').forEach(b=>b.onclick=()=>{mode=b.dataset.s;r()});r();matchMedia('(max-width:700px)').addEventListener('change',r);
 })();</script></body></html>
