@@ -266,13 +266,13 @@ page(f'<div class="abs" style="left:64px;top:120px"><h2 style="margin-top:24px">
 cols12 = ''.join('<div style="background:rgba(181,96,58,.10);border-left:1px solid rgba(181,96,58,.35);border-right:1px solid rgba(181,96,58,.35)"></div>' for _ in range(12))
 page(f'<div class="abs" style="left:64px;top:120px"><h2 style="margin-top:24px">Grid</h2></div>'
      f'<div class="abs" style="left:64px;top:320px;width:440px"><p>Twelve columns. The outer margin always equals the gutter: 16 px on phone rising to 48 px on wide screens.</p><p>Equal margin and gutter mean an image can bleed to the edge or sit in the grid with the same rhythm.</p></div>'
-     f'<div class="abs" style="left:620px;right:64px;top:150px;height:700px;padding:0 32px;display:grid;grid-template-columns:repeat(12,1fr);gap:32px">{cols12}</div>'
+     f'<div class="abs" style="left:620px;right:64px;top:150px;height:700px;border:1px solid #CFC8BC;padding:0 32px;display:grid;grid-template-columns:repeat(12,1fr);gap:32px">{cols12}</div>'
      f'<div class="abs mono" style="left:620px;top:862px;font-size:12px;color:#B5603A">margin = gutter = clamp(16px, 3.2vw, 48px)</div>', '', '06 Layout', 'Grid')
 sp = [4, 8, 16, 24, 32, 48, 64, 96, 128]
 spr = ''.join(f'<div style="display:flex;align-items:center;gap:24px;margin-bottom:14px"><span class="mono" style="width:60px;font-size:13px">{s}</span><div style="height:20px;width:{s*3}px;background:{INK}"></div></div>' for s in sp)
 page(f'<div class="abs" style="left:64px;top:120px"><h2 style="margin-top:24px">Spacing</h2></div>'
      f'<div class="abs" style="left:64px;top:320px;width:440px"><p>All spacing comes from a base of 8, with 4 for fine adjustments.</p><p>Products get the most space on any page.</p></div>'
-     f'<div class="abs" style="left:760px;top:250px">{spr}</div>', '', '06 Layout', 'Spacing')
+     f'<div class="abs" style="left:620px;right:64px;top:150px;height:700px;border:1px solid #CFC8BC;display:flex;align-items:center;justify-content:center"><div>{spr}</div></div>', '', '06 Layout', 'Spacing')
 
 # ---------- 25 products
 page(f'<div class="abs" style="left:64px;top:120px"><h2 style="margin-top:24px">Two sizes</h2></div>'
@@ -313,8 +313,8 @@ page(f'<img class="abs" src="{S}mk/gold-1.jpg" style="left:64px;top:199px;width:
      '<tr><th>Framing</th><td>Ceramics low in the frame with open space above. Groups of two or three at most.</td></tr>'
      '<tr><th>Edit</th><td>Colour corrected to match the real glaze. No retouching of runs or marks.</td></tr></table></div>',
      '', '09 Photography', 'Golden hour')
-pp = ''.join(f'<img src="{S}p-{k}-hour.jpg" style="width:100%;height:auto;display:block">' for n, m, k, s in GLAZES[:3]) + \
-     ''.join(f'<img src="{S}p-{k}-watch.jpg" style="width:100%;height:auto;display:block">' for n, m, k, s in GLAZES[3:])
+pp = ''.join(f'<img src="{S}p-{k}-hour.jpg" style="width:100%;height:auto;display:block;border:1px solid #CFC8BC">' for n, m, k, s in GLAZES[:3]) + \
+     ''.join(f'<img src="{S}p-{k}-watch.jpg" style="width:100%;height:auto;display:block;border:1px solid #CFC8BC">' for n, m, k, s in GLAZES[3:])
 page(f'<div class="abs" style="left:64px;top:96px"><h2 style="margin-top:16px">Product shots</h2></div>'
      f'<div class="abs" style="left:64px;top:226px;display:grid;grid-template-columns:repeat(3,272px);gap:12px">{pp}</div>'
      f'<div class="abs" style="left:1000px;top:236px;width:460px"><p>One piece, centred, on a warm off-white (#F2EFEA) with a soft natural shadow. Shot from slightly above so the rim and the inside glaze are visible.</p><p class="mono" style="margin-top:24px;font-size:12px;color:{STONE};letter-spacing:.1em">4:5 · 1280 × 1600 · #F2EFEA</p></div>',
