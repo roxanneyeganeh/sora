@@ -31,8 +31,8 @@ def tagbox(x,y,name,price): return A(f'left:{x}px;top:{y}px;background:#fff;bord
 BAG=A('left:40px;bottom:40px;width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center','<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>')
 # close-ups
 add('Night, the tall piece',INK,zoom(NIGHT,1600,1002,690,470,2.6),True)
-add('Golden hour, the tall vase',INK,zoom(GOLD,1600,1002,925,240,3.0),True)
-add('Golden hour, two small pieces',INK,zoom(GOLD,1600,1002,400,600,3.0),True)
+add('Golden hour, the tall vase',INK,zoom(GOLD,1600,1002,943,245,3.0),True)
+add('Golden hour, two small pieces',INK,zoom(GOLD,1600,1002,417,535,3.0),True)
 add('Clay, close up',INK,zoom(F(48),1200,600,600,260,3.2),True)
 add('Shaping, close up',INK,zoom(F(50),1200,600,600,280,3.2),True)
 add('Finished glaze, close up',INK,zoom(F(53),1200,600,600,230,3.4),True)
