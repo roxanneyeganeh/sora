@@ -43,7 +43,7 @@ from playwright.async_api import async_playwright
 async def main():
     async with async_playwright() as pw:
         br=await pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--allow-file-access-from-files'])
-        pg=await br.new_page(viewport={'width':1080,'height':1350},device_scale_factor=2)
+        pg=await br.new_page(viewport={'width':1080,'height':1350},device_scale_factor=3)
         await pg.goto('file:///home/claude/carousel/posts.html',wait_until='networkidle'); await pg.evaluate('document.fonts.ready'); await pg.wait_for_timeout(2000)
         for i,el in enumerate(await pg.query_selector_all('.post')): await el.screenshot(path=f'/home/claude/deliverables/SORA-instagram-carousel/SORA-carousel-{i+1:02d}.png')
         await br.close()
