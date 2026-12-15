@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0D0B09}#s{width:1080px;height:1350px;position:relative;overflow:hidden;background:#0D0B09}
+svg.bigmark{position:absolute;left:50%;top:50%;width:560px;transform:translate(-50%,-50%);color:#EDE9E1;overflow:visible}
+#cur{position:absolute;left:0;top:0;width:34px;height:50px;pointer-events:none;z-index:9}</style></head><body><div id="s">
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="sora" viewBox="-4 -4 232 278" overflow="visible"><path d="M77 20 C70 8 57 5 43 5 C24 5 9 15 9 32 C9 49 24 55 43 59 C64 63 77 71 77 89 C77 106 62 115 42 115 C26 115 12 108 6 94" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="162" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="10"/><g transform="translate(0,150)"><rect x="0" y="0" width="10" height="120" fill="currentColor"/><path d="M5 5 H42 A27.5 27.5 0 0 1 42 60 H5" fill="none" stroke="currentColor" stroke-width="10"/><polygon points="30,60 42,60 79,120 67,120" fill="currentColor"/><g transform="translate(-254,0)"><polygon points="366,120 411,0 421,0 466,120 455,120 416,13 377,120" fill="currentColor"/><rect x="380" y="76" width="72" height="10" fill="currentColor"/></g></g></symbol></defs></svg>
+<svg class="bigmark" viewBox="-4 -4 232 278"><use href="#sora"/></svg>
+<svg id="cur" viewBox="0 0 17 25"><path d="M1 1 L1 19 L5.5 14.8 L8.6 22.2 L11.6 21 L8.6 13.8 L14.6 13.8 Z" fill="#000" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>
+</div><script>
+const G=[['#F1EADC','#E9DFCB','#C9B08A','#B89B76','#8E7454','#5C4630'],['#D9DCC6','#B9C2A2','#8C9178','#7E8B68','#5F6B4E','#3B4532'],['#F0D6C2','#E7B49A','#C8754E','#B5603A','#8F3D22','#5A2414'],['#E2C29A','#C08A55','#8A5A35','#6B4128','#4A2C1A','#2E1C12'],['#A3A878','#C37407','#7A2A0E','#3E6B3A','#1F4A1E','#4A2610'],['#A7A099','#99A1A7','#8F8B87','#8A918E','#86837E','#83817D']];
+const NS='http://www.w3.org/2000/svg',OFF=[0,.14,.3,.48,.66,.82];
+const el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
+const svg=document.querySelector('svg.bigmark');
+const defs=el('defs',{}),gr=el('radialGradient',{id:'gg',gradientUnits:'userSpaceOnUse',cx:110,cy:135,r:0}),mk=el('mask',{id:'gm',maskUnits:'userSpaceOnUse',x:-10,y:-10,width:250,height:300}),mu=el('use',{href:'#sora'});
+mu.style.color='#fff';mk.appendChild(mu);defs.append(gr,mk);
+const rect=el('rect',{x:-10,y:-10,width:250,height:300,fill:'url(#gg)',mask:'url(#gm)'});rect.style.visibility='hidden';svg.append(defs,rect);
+const stops=[...Array(7)].map(()=>{const s=el('stop',{});gr.appendChild(s);return s});
+const setG=g=>{[5,4,3,2,1,0].forEach((k,i)=>{stops[i].setAttribute('offset',OFF[i]);stops[i].setAttribute('stop-color',g[k]);stops[i].setAttribute('stop-opacity',1)});stops[6].setAttribute('offset',1);stops[6].setAttribute('stop-color',g[0]);stops[6].setAttribute('stop-opacity',0)};
+let gi=-1,inside=false,x=110,y=135,tx=110,ty=135,r=0;
+const P=(cx,cy)=>{const p=new DOMPoint(cx,cy).matrixTransform(svg.getScreenCTM().inverse());return[p.x,p.y]};
+const box=()=>{const b=svg.getBoundingClientRect();return b};
+function inLogo(cx,cy){const b=box();return cx>=b.left&&cx<=b.right&&cy>=b.top&&cy<=b.bottom}
+// one frame of the site's own easing (written for ~60 fps)
+window.step=(cx,cy)=>{const now=inLogo(cx,cy);
+  if(now&&!inside){gi=(gi+1)%G.length;setG(G[gi]);rect.style.visibility='visible';[tx,ty]=P(cx,cy);if(r<1){x=tx;y=ty}inside=true}
+  else if(!now&&inside){[tx,ty]=P(cx,cy);inside=false}
+  else if(now){[tx,ty]=P(cx,cy)}
+  x+=(tx-x)*.15;y+=(ty-y)*.15;r+=((inside?420:0)-r)*(inside?.035:.075);
+  if(r<.5&&!inside){r=0;rect.style.visibility='hidden'}
+  gr.setAttribute('cx',x.toFixed(2));gr.setAttribute('cy',y.toFixed(2));gr.setAttribute('r',r.toFixed(2));
+  const c=document.getElementById('cur');c.style.transform=`translate(${cx-2}px,${cy-2}px)`;};
+window.logoBox=()=>{const b=box();return [b.left,b.top,b.width,b.height]};
+</script></body></html>
