@@ -19,8 +19,8 @@ M=R+'website-stills/'
 def phone(src,x,y,w):
     sw=w-24; sh=sw*1688/780
     return A(f'left:{x}px;top:{y}px;width:{w}px;height:{sh+24:.0f}px;background:#141110;border-radius:{w*.15:.0f}px;padding:12px;box-sizing:border-box;box-shadow:0 30px 60px rgba(0,0,0,.28),0 0 0 1.5px #3A332D inset',f"<div style=\"width:{sw}px;height:{sh:.0f}px;border-radius:{w*.12:.0f}px;background:url('{src}') 0 0/100% 100%\"></div>")
-add('Mobile, two phones','#28221D',phone(M+'mobile-01-home-hero.png',150,249,370)+phone(M+'mobile-09-product.png',560,329,370))
-add('Mobile, three phones',CR,phone(M+'mobile-01-home-hero.png',60,400,300)+phone(M+'mobile-08-shop.png',390,330,300)+phone(M+'mobile-09-product.png',720,400,300))
+add('Mobile, two phones','#28221D',phone(M+'mobile-01-home-hero.png',150,289,370)+phone(M+'mobile-09-product.png',560,289,370))
+add('Mobile, three phones',CR,phone(M+'mobile-01-home-hero.png',60,365,300)+phone(M+'mobile-08-shop.png',390,365,300)+phone(M+'mobile-09-product.png',720,365,300))
 css=b.CSS+'.post{width:1080px;height:1350px;position:relative;overflow:hidden;padding:0}'
 open('posts.html','w').write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body style="margin:0">'+''.join(f'<section class="post" style="background:{bg}">{inner}</section>' for n,bg,inner in P)+'</body></html>')
 open('names.txt','w').write('\n'.join(n for n,bg,i in P))
