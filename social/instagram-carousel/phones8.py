@@ -27,8 +27,8 @@ add('three-phones-A-inline',CR,phone(M+'mobile-01-home-hero.png',60,365,300)+pho
 add('three-phones-A-staggered',CR,phone(M+'mobile-01-home-hero.png',60,400,300)+phone(M+'mobile-08-shop.png',390,330,300)+phone(M+'mobile-09-product.png',720,400,300))
 add('three-phones-B-inline',CR,phone(M+'mobile-02-home-night.png',60,365,300)+phone(M+'mobile-05-home-golden.png',390,365,300)+phone(M+'mobile-10-hero-logo.png',720,365,300))
 add('three-phones-B-staggered',CR,phone(M+'mobile-02-home-night.png',60,400,300)+phone(M+'mobile-05-home-golden.png',390,330,300)+phone(M+'mobile-10-hero-logo.png',720,400,300))
-add('three-phones-A-inline-stone',ST,phone(M+'mobile-01-home-hero.png',60,365,300)+phone(M+'mobile-08-shop.png',390,365,300)+phone(M+'mobile-09-product.png',720,365,300))
-add('three-phones-B-inline-stone',ST,phone(M+'mobile-02-home-night.png',60,365,300)+phone(M+'mobile-05-home-golden.png',390,365,300)+phone(M+'mobile-10-hero-logo.png',720,365,300))
+add('three-phones-A-inline-light',PB,phone(M+'mobile-01-home-hero.png',60,365,300)+phone(M+'mobile-08-shop.png',390,365,300)+phone(M+'mobile-09-product.png',720,365,300))
+add('three-phones-B-inline-light',PB,phone(M+'mobile-02-home-night.png',60,365,300)+phone(M+'mobile-05-home-golden.png',390,365,300)+phone(M+'mobile-10-hero-logo.png',720,365,300))
 css=b.CSS+'.post{width:1080px;height:1350px;position:relative;overflow:hidden;padding:0}'
 open('posts.html','w').write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body style="margin:0">'+''.join(f'<section class="post" style="background:{bg}">{inner}</section>' for n,bg,inner in P)+'</body></html>')
 open('names.txt','w').write('\n'.join(n for n,bg,i in P))
