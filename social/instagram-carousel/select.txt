@@ -1,0 +1,1 @@
+select='not(between(t,16.203,16.567)+between(t,24.737,25.133)+between(t,33.037,37.567)+between(t,45.403,46.933)+between(t,59.737,60.067)+between(t,65.170,70.100)+between(t,73.003,75.233)+between(t,78.037,78.333)+between(t,80.737,90.533)+between(t,97.337,99.300)+between(t,101.403,999.000))',setpts=N/FRAME_RATE/TB
