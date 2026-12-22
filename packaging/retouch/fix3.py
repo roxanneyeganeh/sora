@@ -17,13 +17,15 @@ for r in cfg.get('candles',[]):
     fgm=np.where((m==1)|(m==3),1,0).astype(np.uint8)
     n,lb,st,_=cv2.connectedComponentsWithStats(fgm)
     if n>1: fgm=(lb==1+np.argmax(st[1:,cv2.CC_STAT_AREA])).astype(np.uint8)
+    cs,_=cv2.findContours(fgm,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
+    if cs: cv2.fillPoly(fgm,[cv2.convexHull(np.vstack(cs))],1)
     CAND|=fgm
 CAND=cv2.dilate(cv2.resize(CAND,(Ww,Hh),interpolation=cv2.INTER_NEAREST),np.ones((5,5),np.uint8))
 cv2.imwrite(sys.argv[3]+'.cand.png',CAND*255)
 CANDB=cv2.dilate(CAND,np.ones((21,21),np.uint8))
 for f in cfg['faces']:
     TL=np.float32(f['tl'])*S; TR=np.float32(f['tr'])*S; u=TR-TL; Wt=f.get('factor',F)*np.linalg.norm(u)
-    poly=np.array([TL,TR,TR+[0,1.6*Wt],TL+[0,1.6*Wt]],np.int32)
+    poly=np.array([TL,TR,TR+[0,1.75*Wt],TL+[0,1.75*Wt]],np.int32)
     ox0,oy0,ox1,oy1=rect(f['old']); bw,bh=ox1-ox0,oy1-oy0
     # region of interest
     rx0=max(0,min(poly[:,0].min(),ox0)-40); rx1=min(Ww,max(poly[:,0].max(),ox1)+40)
@@ -62,7 +64,8 @@ for f in cfg['faces']:
     a=np.clip(cv2.GaussianBlur(cv2.dilate(M,np.ones((15,15),np.uint8)).astype(np.float32),(0,0),7)*1.3,0,1)*face
     o=o*(1-a[...,None])+(lowT+hi)*a[...,None]
     if not f.get('nologo'):
-        mid=(TL+TR)/2; C=mid+np.float32([0,0.45*Wt])-np.float32([rx0,ry0]); lw=0.35
+        kind=f.get('kind','short' if TL[1]/S>800 else 'tall'); off={'short':40/96,'tall':78/96}[kind]
+        mid=(TL+TR)/2; C=mid+np.float32([0,off*Wt])-np.float32([rx0,ry0]); lw=40/96
         mh,mw=L.shape; tg=int(lw*Wt*2); small=cv2.resize(L,(tg,int(tg*mh/mw)),interpolation=cv2.INTER_AREA).astype(np.float32)/255
         sh_,sw_=small.shape
         A=np.float32([[lw*u[0]/sw_,0,0],[lw*u[1]/sw_,lw*Wt/sw_,0]]); A[:,2]=C-A[:,:2]@np.float32([sw_/2,sh_/2])
