@@ -65,10 +65,10 @@ def candle(glaze,size,x,y,z,cam):
     pl.data.materials.append(m)
 # studio sweep
 bgm=bpy.data.materials.new('bg'); bgm.use_nodes=True; bp=bgm.node_tree.nodes['Principled BSDF']; bp.inputs['Base Color'].default_value=hexc(args.get('bg','#CFC8C0')); bp.inputs['Roughness'].default_value=1
-fm=bpy.data.materials.new('fl'); fm.use_nodes=True; fp=fm.node_tree.nodes['Principled BSDF']; fp.inputs['Base Color'].default_value=hexc('#B9B1A8'); fp.inputs['Roughness'].default_value=1
+fm=bpy.data.materials.new('fl'); fm.use_nodes=True; fp=fm.node_tree.nodes['Principled BSDF']; fp.inputs['Base Color'].default_value=hexc(args.get('fl','#A79F95')); fp.inputs['Roughness'].default_value=1
 bpy.ops.mesh.primitive_plane_add(size=6,location=(0,1.5,0)); fl=bpy.context.object; fl.data.materials.append(fm)
 bpy.ops.mesh.primitive_plane_add(size=6,location=(0,0.55,1.5),rotation=(math.radians(90),0,0)); wl=bpy.context.object; wl.data.materials.append(bgm)
-CAM=(0.06,-0.78,0.36)
+CAM=(0.0,-0.78,0.36)
 # arrangement: back row of tall boxes, front row of short boxes, a candle on each
 back=[('moss',-0.16),('terracotta',-0.054),('sand',0.054),('peat',0.16)]
 front=[('umber',-0.212),('sand',-0.106),('terracotta',0.0),('moss',0.106),('lichen',0.212)]
@@ -76,16 +76,16 @@ bc=['umber','lichen','peat','terracotta']; bs=['watch','hour','watch','hour']
 fc=['sand','terracotta','umber','peat','moss']; fs=['hour','hour','watch','hour','hour']
 import random; random.seed(3)
 for i,(k,x) in enumerate(back):
-    top=box(k,'tall',x,0.115,random.uniform(-2,2)); candle(bc[i],bs[i],x,0.115,top,CAM)
+    top=box(k,'tall',x,0.115,0); candle(bc[i],bs[i],x,0.115,top,CAM)
 for i,(k,x) in enumerate(front):
-    top=box(k,'short',x,0.0,random.uniform(-2.5,2.5)); candle(fc[i],fs[i],x,0.0,top,CAM)
+    top=box(k,'short',x,0.0,0); candle(fc[i],fs[i],x,0.0,top,CAM)
 # lights
 def area(loc,size,energy,rot):
     bpy.ops.object.light_add(type='AREA',location=loc,rotation=rot); L=bpy.context.object; L.data.size=size; L.data.energy=energy; return L
-area((-0.9,-0.7,0.9),1.4,95,(math.radians(55),0,math.radians(-52)))
-area((0.9,-0.5,0.45),1.2,28,(math.radians(70),0,math.radians(60)))
-area((0.0,0.2,1.2),1.0,10,(0,0,0))
-w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs['Color'].default_value=(0.6,0.58,0.56,1); w.node_tree.nodes['Background'].inputs['Strength'].default_value=0.25
+area((-0.75,-0.55,0.75),float(args.get('ks',0.6)),float(args.get('ke',40)),(math.radians(55),0,math.radians(-54)))
+area((0.9,-0.5,0.45),1.2,float(args.get('fe',5)),(math.radians(70),0,math.radians(60)))
+area((0.0,0.2,1.2),1.0,float(args.get('te',3)),(0,0,0))
+w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs['Color'].default_value=(0.6,0.58,0.56,1); w.node_tree.nodes['Background'].inputs['Strength'].default_value=float(args.get('amb',0.08))
 # camera
 bpy.ops.object.camera_add(location=CAM); cam=bpy.context.object; sc.camera=cam
 tgt=Vector((0.0,0.05,float(args.get('tz',0.165)))); d=tgt-cam.location; cam.rotation_euler=d.to_track_quat('-Z','Y').to_euler()
