@@ -57,12 +57,25 @@ def candle(glaze,size,x,y,z,cam):
     d=Vector((cam[0]-x,cam[1]-y,0)); pl.rotation_euler[2]=math.atan2(d.y,d.x)-math.pi/2
     pl.location=(x,y,z+h/2-0.002)
     m=bpy.data.materials.new('cand'); m.use_nodes=True; n=m.node_tree.nodes; l=m.node_tree.links
-    p=n['Principled BSDF']; t=n.new('ShaderNodeTexImage'); t.image=img; t.interpolation='Cubic'
-    l.new(t.outputs['Color'],p.inputs['Base Color']); l.new(t.outputs['Alpha'],p.inputs['Alpha'])
-    p.inputs['Roughness'].default_value=0.5; p.inputs['Specular IOR Level'].default_value=0.0
-    p.inputs['Emission Color'].default_value=(1,1,1,1); l.new(t.outputs['Color'],p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value=float(args.get('em',0.25))
-    m.blend_method='HASHED' if hasattr(m,'blend_method') else None
+    for nd in list(n): n.remove(nd)
+    t=n.new('ShaderNodeTexImage'); t.image=img; t.interpolation='Cubic'
+    em=n.new('ShaderNodeEmission'); em.inputs['Strength'].default_value=float(args.get('cs',1.0))
+    tr=n.new('ShaderNodeBsdfTransparent'); mx=n.new('ShaderNodeMixShader'); out=n.new('ShaderNodeOutputMaterial')
+    l.new(t.outputs['Color'],em.inputs['Color']); l.new(t.outputs['Alpha'],mx.inputs['Fac']); l.new(tr.outputs[0],mx.inputs[1]); l.new(em.outputs[0],mx.inputs[2]); l.new(mx.outputs[0],out.inputs['Surface'])
     pl.data.materials.append(m)
+    bpy.ops.mesh.primitive_circle_add(vertices=48,radius=w*0.42,fill_type='NGON',location=(x,y,z+0.0004)); dk=bpy.context.object
+    dm=bpy.data.materials.new('ao'); dm.use_nodes=True; dn=dm.node_tree.nodes; dl=dm.node_tree.links
+    for q in list(dn): dn.remove(q)
+    gr=dn.new('ShaderNodeTexGradient'); gr.gradient_type='SPHERICAL'; mp=dn.new('ShaderNodeMapping'); tc=dn.new('ShaderNodeTexCoord')
+    mp.inputs['Scale'].default_value=(1/(w*0.42),1/(w*0.42),1)
+    dl.new(tc.outputs['Object'],mp.inputs['Vector']); dl.new(mp.outputs['Vector'],gr.inputs['Vector'])
+    cr=dn.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color=(0,0,0,1); cr.color_ramp.elements[1].position=0.55; cr.color_ramp.elements[1].color=(1,1,1,1)
+    dl.new(gr.outputs['Fac'],cr.inputs['Fac'])
+    mv=dn.new('ShaderNodeMath'); mv.operation='MULTIPLY'; mv.inputs[1].default_value=float(args.get('ao',0.55)); dl.new(cr.outputs['Color'],mv.inputs[0])
+    tr2=dn.new('ShaderNodeBsdfTransparent'); bl=dn.new('ShaderNodeBsdfDiffuse'); bl.inputs['Color'].default_value=(0.02,0.015,0.01,1)
+    m2=dn.new('ShaderNodeMixShader'); o2=dn.new('ShaderNodeOutputMaterial')
+    dl.new(mv.outputs[0],m2.inputs['Fac']); dl.new(tr2.outputs[0],m2.inputs[1]); dl.new(bl.outputs[0],m2.inputs[2]); dl.new(m2.outputs[0],o2.inputs['Surface'])
+    dk.data.materials.append(dm); dk.visible_shadow=False
 # studio sweep
 bgm=bpy.data.materials.new('bg'); bgm.use_nodes=True; bp=bgm.node_tree.nodes['Principled BSDF']; bp.inputs['Base Color'].default_value=hexc(args.get('bg','#CFC8C0')); bp.inputs['Roughness'].default_value=1
 fm=bpy.data.materials.new('fl'); fm.use_nodes=True; fp=fm.node_tree.nodes['Principled BSDF']; fp.inputs['Base Color'].default_value=hexc(args.get('fl','#A79F95')); fp.inputs['Roughness'].default_value=1
@@ -82,7 +95,7 @@ for i,(k,x) in enumerate(front):
 # lights
 def area(loc,size,energy,rot):
     bpy.ops.object.light_add(type='AREA',location=loc,rotation=rot); L=bpy.context.object; L.data.size=size; L.data.energy=energy; return L
-area((-0.75,-0.55,0.75),float(args.get('ks',0.6)),float(args.get('ke',40)),(math.radians(55),0,math.radians(-54)))
+area((-0.95,-0.3,0.62),float(args.get('ks',0.3)),float(args.get('ke',40)),(math.radians(60),0,math.radians(-72)))
 area((0.9,-0.5,0.45),1.2,float(args.get('fe',5)),(math.radians(70),0,math.radians(60)))
 area((0.0,0.2,1.2),1.0,float(args.get('te',3)),(0,0,0))
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs['Color'].default_value=(0.6,0.58,0.56,1); w.node_tree.nodes['Background'].inputs['Strength'].default_value=float(args.get('amb',0.08))
@@ -93,6 +106,6 @@ cam.data.lens=float(args.get('lens',85)); cam.data.sensor_fit='VERTICAL'
 cam.data.dof.use_dof=True; cam.data.dof.focus_distance=(tgt-cam.location).length; cam.data.dof.aperture_fstop=8
 sc.render.engine='CYCLES'; sc.cycles.device='CPU'; sc.cycles.samples=SAMP; sc.cycles.use_denoising=True
 sc.render.resolution_x=RES; sc.render.resolution_y=int(RES*1.25); sc.render.film_transparent=False
-sc.view_settings.view_transform='Standard'; sc.view_settings.exposure=float(args.get('ev',-1.2))
+sc.view_settings.view_transform=args.get('vt','Standard'); sc.view_settings.exposure=float(args.get('ev',0))
 sc.render.filepath=OUT; sc.render.image_settings.file_format='PNG'
 bpy.ops.render.render(write_still=True)
