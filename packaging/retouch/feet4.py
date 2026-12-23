@@ -45,9 +45,10 @@ for f in feet:
     if n>1: sil=(lb==1+np.argmax(st[1:,4])).astype(np.uint8)
     sil=cv2.morphologyEx(sil,cv2.MORPH_CLOSE,np.ones((7,7),np.uint8))
     xa=np.arange(int(cx-hw*1.3),int(cx+hw*1.3)); xa=xa[(xa>=0)&(xa<W)]
+    if len(f)>3: xa=xa[xa<=f[3]*S]
     for x in xa:
         r=x-cx; rc=np.clip(r,-0.95*hw,0.95*hw)
-        yb_=int(round(np.polyval(pb,rc)))+1+S
+        yb_=int(round(np.polyval(pb,rc)))+1+2*S
         yt_=int(round(np.polyval(pt,rc)-2.5*S))
         if abs(r)>0.95*hw: yt_-=int((abs(r)/hw-0.95)*hw*0.5)
         fh=yb_-yt_+1

@@ -25,10 +25,13 @@ for row in (True,False):
     fs=[f for f in cfg['faces'] if '_half' in f and (f['tl'][1]>800)==row]
     if not fs: continue
     med=float(np.median([f['_half'] for f in fs]))
-    straight=np.ptp([f['_mid'] for f in fs])<10
+    straight=cfg.get('straight',np.ptp([f['_mid'] for f in fs])<10)
+    if straight:
+        sm=float(np.median([f['_mid'] for f in fs]))
+        for f in fs: f['_mid']=sm
     for f in fs:
         lw=40/96*f['_W']; h=lw*278/232; mn=h/2+0.483*lw
-        off=max(med if straight else f['_half'],mn)
+        off=(mn if not row else max(med,mn)) if straight else max(f['_half'],mn)
         mx=(f['bot']-f['_mid'])-h/2-0.25*lw
         if off>mx: off=max(mx,(mn+mx)/2) if mx>h/2 else off
         f['cy']=f['_mid']+off
